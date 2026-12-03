@@ -34,7 +34,7 @@ Website ini memakai 3 layanan gratis:
 
 ## Langkah 3 — Hubungkan Website
 
-Buka file **`config.js`**, ganti URL-nya:
+Buka file **`index.html`** (website hanya terdiri dari satu file ini), cari bagian **KONFIGURASI** di dekat bagian bawah, lalu ganti URL-nya:
 
 ```js
 window.CONFIG = {
