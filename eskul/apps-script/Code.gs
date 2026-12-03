@@ -40,6 +40,9 @@ const SKEMA = {
   Pengaturan: ['kunci', 'nilai']
 };
 
+/** Daftar ekskul yang otomatis dibuat saat setup() (jadwal diatur admin kemudian). */
+const EKSKUL_AWAL = ['Basket', 'Futsal', 'Tari Tradisional', 'Modern Dance', 'Lukis', 'Ansambel Musik', 'Koding', 'Gitar'];
+
 const PENGATURAN_AWAL = {
   namaSekolah: 'SMP Kristen Pancaran Berkat',
   alamat: '',
@@ -91,6 +94,13 @@ function setup() {
   // admin awal
   const users = bacaSemua('Users');
   if (!users.some(function (u) { return u.peran === 'admin'; })) buatAkunAdmin();
+
+  // daftar ekskul awal
+  if (!bacaSemua('Ekskul').length) {
+    EKSKUL_AWAL.forEach(function (n) {
+      simpanBaris('Ekskul', { id: buatId('Ekskul'), nama: n, pembina: '', hari: '', jam: '', tempat: '', aktif: 'TRUE' });
+    });
+  }
   folderFoto();
   Logger.log('Setup selesai. Login admin: ' + ADMIN_AWAL.username + ' / ' + ADMIN_AWAL.password + ' (segera ganti password).');
 }
@@ -816,10 +826,54 @@ function aksiDataSimpan(req, user) {
     }
     if ('aktif' in obj && obj.aktif === '') obj.aktif = 'TRUE';
     simpanBaris(nama, obj);
+    if (nama === 'Users' && ('ekskulDiampu' in d || (lama && lama.username.toLowerCase() !== obj.username))) {
+      aturEkskulDiampu_(obj, lama, d);
+    }
     return { id: obj.id };
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Menyinkronkan kolom "pembina" di sheet Ekskul dengan pilihan
+ * "Ekskul yang diampu" pada form pengguna. Ekskul baru (ekskulBaru) dibuat
+ * otomatis (jadwal diatur admin kemudian). Kepala sekolah tidak mengampu ekskul.
+ */
+function aturEkskulDiampu_(obj, lama, d) {
+  const un = obj.username;
+  const unLama = lama ? lama.username.toLowerCase() : un;
+  const daftar = bacaSemua('Ekskul');
+  const kenal = 'ekskulDiampu' in d;
+  const pilih = {};
+  (Array.isArray(d.ekskulDiampu) ? d.ekskulDiampu : pisah(d.ekskulDiampu)).forEach(function (id) { pilih[String(id)] = true; });
+
+  if (kenal && obj.peran !== 'kepsek') {
+    (Array.isArray(d.ekskulBaru) ? d.ekskulBaru : pisah(d.ekskulBaru)).forEach(function (n) {
+      n = String(n || '').trim().replace(/\s+/g, ' ');
+      if (!n) return;
+      const ada = daftar.filter(function (e) { return e.nama.toLowerCase() === n.toLowerCase(); })[0];
+      if (ada) { pilih[ada.id] = true; return; }
+      const baru = simpanBaris('Ekskul', { id: buatId('Ekskul'), nama: n, pembina: '', hari: '', jam: '', tempat: '', aktif: 'TRUE' });
+      daftar.push(baru);
+      pilih[baru.id] = true;
+    });
+  }
+
+  daftar.forEach(function (e) {
+    const lamaList = pisah(e.pembina);
+    const ada = lamaList.some(function (p) { const x = p.toLowerCase(); return x === unLama || x === un; });
+    let mau;
+    if (!kenal) mau = ada;                         // hanya ganti username
+    else mau = obj.peran !== 'kepsek' && !!pilih[e.id];
+    const sisa = lamaList.filter(function (p) { const x = p.toLowerCase(); return x !== unLama && x !== un; });
+    if (mau) sisa.push(un);
+    const hasil = sisa.join(', ');
+    if (hasil !== lamaList.join(', ')) {
+      e.pembina = hasil;
+      simpanBaris('Ekskul', e);
+    }
+  });
 }
 
 function aksiDataHapus(req, user) {

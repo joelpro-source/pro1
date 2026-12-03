@@ -124,12 +124,16 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 input:disabled, select:disabled, textarea:disabled { background: var(--bg); color: var(--ink-2); }
 .check-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .check-pill { position: relative; }
+.tag-eks { display: inline-block; padding: 2px 8px; margin: 1px 0; border-radius: 999px; background: var(--primary-soft); color: var(--primary-strong); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.btn-add-eks { padding: 6px 12px; border-style: dashed; font-size: 13px; }
+[hidden] { display: none !important; }
 .check-pill input { position: absolute; opacity: 0; }
 .check-pill span {
   display: inline-block; padding: 7px 13px; border: 1px solid var(--line); border-radius: 99px;
   font-size: 13.5px; font-weight: 600; cursor: pointer; background: #fff; color: var(--ink-2);
 }
-.check-pill input:checked + span { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary-strong); }
+.check-pill input:checked + span { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary-strong); font-weight: 700; }
+.check-pill input:checked + span::before { content: "✓ "; }
 .check-pill input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
 
 /* ---------- Buttons ---------- */
@@ -1358,7 +1362,7 @@ body {
     const [rows, users, eks] = await Promise.all([
       api('dataList', { sheet: tab }),
       tab === 'Ekskul' ? api('dataList', { sheet: 'Users' }, false) : null,
-      tab === 'Siswa' || tab === 'IzinKhusus' ? api('dataList', { sheet: 'Ekskul' }, false) : null
+      tab === 'Siswa' || tab === 'IzinKhusus' || tab === 'Users' ? api('dataList', { sheet: 'Ekskul' }, false) : null
     ]);
     const ctx = { rows: rows, users: users || [], ekskul: eks || [] };
     KELOLA[tab](ctx);
@@ -1446,25 +1450,55 @@ body {
 
   const KELOLA = {
     Users(ctx) {
+      const ampu = u => ctx.ekskul.filter(e => pecah(e.pembina).map(x => x.toLowerCase()).indexOf(String(u.username).toLowerCase()) >= 0);
       tabelKelola({
         tombol: 'Pengguna', rows: ctx.rows,
-        cari: r => r.username + ' ' + r.nama + ' ' + r.peran,
+        cari: r => r.username + ' ' + r.nama + ' ' + r.peran + ' ' + ampu(r).map(e => e.nama).join(' '),
         kolom: [['Nama', r => '<b>' + esc(r.nama) + '</b>' + (r.nip ? '<br><small class="muted">NIP ' + esc(r.nip) + '</small>' : '')],
           ['Username', r => '<span class="small">' + esc(r.username) + '</span>'],
           ['Peran', r => '<span class="badge ' + (r.peran === 'admin' ? 'b-warn' : r.peran === 'kepsek' ? 'b-ok' : 'b-info') + '">' + esc(PERAN[r.peran] || r.peran) + '</span>'],
+          ['Ekskul diampu', r => { const l = ampu(r); return l.length ? l.map(e => '<span class="tag-eks">' + esc(e.nama) + '</span>').join(' ') : '<span class="muted small">' + (r.peran === 'kepsek' ? '–' : 'Belum ada') + '</span>'; }],
           ['Status', r => badgeAktif(r.aktif)]],
-        catatan: 'Klik baris untuk mengubah. Pembina ekskul diatur di tab <b>Ekskul</b>.',
+        catatan: 'Klik baris untuk mengubah. Ekskul yang diampu guru bisa dipilih langsung di form pengguna.',
         onEdit(r) {
           r = r || {};
-          formModal(r.id ? 'Ubah Pengguna' : 'Tambah Pengguna',
+          const punya = r.id ? ampu(r).map(e => e.id) : [];
+          const pill = (val, nama, cek) => '<label class="check-pill"><input type="checkbox" name="eksAmpu" value="' + esc(val) + '"' + (cek ? ' checked' : '') + '><span>' + esc(nama) + '</span></label>';
+          const form = formModal(r.id ? 'Ubah Pengguna' : 'Tambah Pengguna',
             inp('nama', 'Nama lengkap', r.nama, { req: 1 }) +
             '<div class="grid grid-2">' + inp('username', 'Username', r.username, { req: 1 }, 'Huruf kecil tanpa spasi.') + inp('nip', 'NIP (opsional)', r.nip) + '</div>' +
             '<div class="grid grid-2"><label class="field"><span>Peran</span><select name="peran">' +
             [['guru', 'Guru'], ['admin', 'Admin'], ['kepsek', 'Kepala Sekolah']].map(p => '<option value="' + p[0] + '"' + (r.peran === p[0] ? ' selected' : '') + '>' + p[1] + '</option>').join('') +
             '</select></label>' + selAktif(r.aktif) + '</div>' +
+            '<div class="field" id="m-ampu"><span>Ekskul yang diampu</span><div class="check-grid" id="m-ampu-list">' +
+              ctx.ekskul.map(e => pill(e.id, e.nama, punya.indexOf(e.id) >= 0)).join('') +
+              '<button type="button" class="btn btn-light btn-add-eks" id="m-ampu-tambah">+ Ekskul lain</button></div>' +
+              '<div class="row" id="m-ampu-baru" hidden style="margin-top:8px"><input type="text" id="m-ampu-nama" placeholder="Nama ekskul baru, mis. Paduan Suara" style="flex:1;min-width:180px">' +
+              '<button type="button" class="btn btn-primary" id="m-ampu-ok">Tambah</button></div>' +
+              '<div class="hint">Centang ekskul yang dibina guru ini. Jadwal ekskul baru diatur di tab <b>Ekskul</b>.</div></div>' +
             inp('password', r.id ? 'Password baru' : 'Password', '', { type: 'password', req: !r.id }, r.id ? 'Kosongkan bila tidak ingin mengganti password.' : 'Minimal 6 karakter.'),
-            r, f => simpanData('Users', { id: r.id, nama: f.nama.value, username: f.username.value, nip: f.nip.value, peran: f.peran.value, aktif: f.aktif.value, password: f.password.value }),
+            r, f => {
+              const cek = $$('input[name=eksAmpu]:checked', f).map(c => c.value);
+              return simpanData('Users', { id: r.id, nama: f.nama.value, username: f.username.value, nip: f.nip.value, peran: f.peran.value, aktif: f.aktif.value, password: f.password.value,
+                ekskulDiampu: cek.filter(v => v.indexOf('baru:') !== 0), ekskulBaru: cek.filter(v => v.indexOf('baru:') === 0).map(v => v.slice(5)) });
+            },
             r.id ? () => hapusData('Users', r.id) : null);
+          const box = $('#m-ampu', form), baru = $('#m-ampu-baru', form), nm = $('#m-ampu-nama', form);
+          const sesuaiPeran = () => { box.hidden = form.peran.value === 'kepsek'; };
+          form.peran.onchange = sesuaiPeran; sesuaiPeran();
+          $('#m-ampu-tambah', form).onclick = () => { baru.hidden = false; nm.focus(); };
+          const tambah = () => {
+            const n = nm.value.trim().replace(/\s+/g, ' ');
+            if (!n) return nm.focus();
+            const ada = ctx.ekskul.filter(e => e.nama.toLowerCase() === n.toLowerCase())[0];
+            const target = (ada ? ada.id : 'baru:' + n).toLowerCase();
+            const sudah = $$('input[name=eksAmpu]', form).filter(c => c.value.toLowerCase() === target)[0];
+            if (sudah) sudah.checked = true;
+            else $('#m-ampu-tambah', form).insertAdjacentHTML('beforebegin', pill('baru:' + n, n + ' (baru)', true));
+            nm.value = ''; baru.hidden = true;
+          };
+          $('#m-ampu-ok', form).onclick = tambah;
+          nm.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); tambah(); } };
         }
       });
     },
@@ -1477,7 +1511,7 @@ body {
         cari: r => r.nama + ' ' + r.pembina + ' ' + r.hari,
         kolom: [['Ekskul', r => '<b>' + esc(r.nama) + '</b>' + (r.tempat ? '<br><small class="muted">' + esc(r.tempat) + '</small>' : '')],
           ['Pembina', r => esc(pecah(r.pembina).map(namaGuru).join(', ') || '-')],
-          ['Jadwal', r => esc(r.hari || '-') + (r.jam ? '<br><small class="muted">' + esc(r.jam) + '</small>' : '')],
+          ['Jadwal', r => (r.hari ? esc(r.hari) : '<span class="badge b-warn">Belum diatur</span>') + (r.jam ? '<br><small class="muted">' + esc(r.jam) + '</small>' : '')],
           ['Status', r => badgeAktif(r.aktif)]],
         onEdit(r) {
           r = r || {};

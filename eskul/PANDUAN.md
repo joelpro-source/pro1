@@ -25,9 +25,14 @@ Website ini memakai 3 layanan gratis:
 
 ### Menambahkan akun guru ekskul (oleh admin)
 1. Masuk sebagai admin → menu **Kelola Data** → tab **Pengguna** → **+ Pengguna**.
-2. Isi nama, username, password (min. 6 karakter), pilih peran **Guru** → **Simpan**.
-3. Buka tab **Ekskul** → klik ekskulnya → centang nama guru di **Guru pembina** → **Simpan**.
-4. Berikan username & password kepada guru. Guru bisa mengganti password sendiri di menu **Akun**.
+2. Isi nama, username, password (min. 6 karakter), pilih peran **Guru**.
+3. Di bagian **Ekskul yang diampu**, centang ekskul yang dibina guru tersebut (boleh lebih dari satu).
+   - Ekskul belum ada di daftar? Klik **+ Ekskul lain** → ketik namanya → **Tambah**. Ekskul baru otomatis dibuat.
+4. Klik **Simpan**. Kolom *Ekskul diampu* di tabel Pengguna langsung terisi.
+5. Atur **hari jadwal** setiap ekskul di tab **Ekskul** (ekskul tanpa jadwal ditandai **Belum diatur** dan belum bisa dilaporkan guru).
+6. Berikan username & password kepada guru. Guru bisa mengganti password sendiri di menu **Akun**.
+
+> Saat `setup` dijalankan, 8 ekskul awal otomatis dibuat: **Basket, Futsal, Tari Tradisional, Modern Dance, Lukis, Ansambel Musik, Koding, Gitar** (daftar bisa diubah di `EKSKUL_AWAL` pada `Code.gs`).
 
 ## Langkah 2 — Terbitkan Apps Script sebagai Aplikasi Web
 
