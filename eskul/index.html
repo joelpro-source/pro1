@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Ekskul</title>
+<meta name="description" content="Sistem laporan kegiatan ekstrakurikuler sekolah: presensi siswa, materi, dokumentasi foto, dan laporan bulanan siap cetak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f3d73'/><path d='M18 20h28M18 32h28M18 44h18' stroke='%23f5b82e' stroke-width='6' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <header class="topbar no-print" id="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong id="brand-school">Laporan Ekskul</strong>
+        <small>Sistem Laporan Ekstrakurikuler</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Menu utama"></nav>
+    <div class="user-box" id="user-box"></div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="app" class="no-print-wrap"></main>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="loading hidden" id="loading"><div class="spinner"></div><span id="loading-text">Memuat…</span></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
