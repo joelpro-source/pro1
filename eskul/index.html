@@ -302,6 +302,139 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .spinner { animation-duration: 2s; } }
 
+/* =====================================================================
+   LAPISAN INTERAKTIF — aksen gradasi, kedalaman, dan gerak halus
+   ===================================================================== */
+:root {
+  --navy: #0b2a55;
+  --navy-2: #123b75;
+  --teal: #0e9f9a;
+  --cyan: #0891b2;
+  --amber: #d97706;
+  --grad: linear-gradient(120deg, #1d4ed8 0%, #0891b2 55%, #0e9f9a 100%);
+  --grad-soft: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+  --shadow-hover: 0 10px 28px rgba(15, 23, 42, .08), 0 2px 6px rgba(15, 23, 42, .04);
+  --shadow-btn: 0 8px 20px rgba(11, 42, 85, .25);
+}
+body {
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(8, 145, 178, .08), transparent 60%),
+    radial-gradient(700px 360px at -10% 0%, rgba(37, 99, 235, .07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Topbar & navigasi */
+.brand-mark { background: var(--grad); box-shadow: 0 4px 12px rgba(29, 78, 216, .25); }
+.nav a { border-radius: 99px; padding: 8px 14px; transition: background .15s, color .15s; }
+.nav a.active { background: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(11, 42, 85, .2); }
+.role-badge { display: inline-block; background: var(--grad-soft); color: var(--navy-2); font-weight: 600; font-size: 11.5px; padding: 1px 9px; border-radius: 99px; border: 1px solid #dbeafe; }
+#user-box .btn-gold { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: var(--shadow-btn); }
+
+/* Tombol */
+.btn { transition: transform .15s, box-shadow .15s, background .15s, border-color .15s, color .15s; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary { background: var(--navy); box-shadow: var(--shadow-btn); }
+.btn-primary:hover:not(:disabled) { background: var(--navy-2); transform: translateY(-1px); box-shadow: 0 12px 26px rgba(11, 42, 85, .3); }
+.btn-light:hover:not(:disabled), .btn-gold:hover:not(:disabled), .btn-green:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn-gold { background: var(--grad-soft); color: var(--navy-2); border-color: #cfe3fb; }
+
+/* Judul halaman */
+.page-head h1 { font-size: 26px; letter-spacing: -.4px; }
+.page-head h1::after { content: ''; display: block; width: 44px; height: 4px; border-radius: 99px; background: var(--grad); margin-top: 10px; }
+
+/* Kartu */
+.card { transition: box-shadow .2s, border-color .2s; }
+.card h2 { display: flex; align-items: center; gap: 10px; }
+.card h2::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); flex-shrink: 0; }
+.report-item, .tbl tr.click td, .stat, .att-item { transition: transform .15s, box-shadow .15s, background .15s, border-color .15s; }
+.report-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); background: #fff; border-color: #cfe0f5; }
+
+/* Chip */
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 99px; background: #fff; width: fit-content; max-width: 100%; box-shadow: var(--shadow); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 99px; white-space: nowrap; }
+.chip-soft { background: var(--primary-soft); color: var(--primary-strong); }
+.chip-text { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.chip-live { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-line); }
+.chip-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: denyut 1.8s ease-in-out infinite; }
+.chip-live.idle { background: var(--line-2); color: var(--ink-2); border-color: var(--line); }
+.chip-live.idle::before { animation: none; }
+@keyframes denyut { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Beranda */
+.home { max-width: 1120px; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px 48px; align-items: center; padding-top: 56px; }
+.home-intro { display: grid; gap: 20px; justify-items: start; min-width: 0; }
+.home-title { font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.08; color: var(--navy); }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.home-lead { margin: 0; font-size: 16.5px; color: var(--ink-2); max-width: 56ch; }
+.home-lead #h-sekolah { font-weight: 600; color: var(--ink); }
+.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; color: var(--ink-2); }
+.ticks li::before { content: '✓'; color: var(--teal); font-weight: 700; margin-right: 6px; }
+.today-card { padding: 22px; border-radius: 18px; box-shadow: 0 24px 60px rgba(15, 23, 42, .10), 0 2px 8px rgba(15, 23, 42, .04); transform: rotate(-1deg); transition: transform .3s; min-width: 0; }
+.today-card:hover { transform: rotate(0); }
+.today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.today-head h2 { margin: 0; }
+.all-card { grid-column: 1 / -1; }
+.sched-list li { gap: 14px; justify-content: flex-start; padding: 12px 10px; margin: 0 -10px; border-radius: 10px; border-top: 0; transition: background .15s; }
+.sched-list li:first-child { padding-top: 12px; }
+.sched-list li:last-child { padding-bottom: 12px; }
+.sched-list li:hover { background: var(--bg); }
+.sched-main { min-width: 0; flex: 1; }
+.sched-main .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sched-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 13.5px; flex-shrink: 0; }
+.sched-ico.c0 { background: #dbeafe; color: #1d4ed8; }
+.sched-ico.c1 { background: #ccfbf1; color: #0f766e; }
+.sched-ico.c2 { background: #fef3c7; color: #b45309; }
+.sched-ico.c3 { background: #ede9fe; color: #6d28d9; }
+.time-pill { font-size: 12.5px; font-weight: 600; color: var(--navy-2); background: var(--primary-soft); padding: 4px 10px; border-radius: 99px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sched-empty { padding: 12px 0 !important; }
+
+/* Login */
+.login-card .card { border-radius: 18px; box-shadow: 0 24px 60px rgba(15, 23, 42, .10); position: relative; overflow: hidden; }
+.login-card .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--grad); }
+.login-card h1 { color: var(--navy); }
+
+/* Statistik dasbor: setiap kartu punya aksen warna sendiri */
+.stat { position: relative; overflow: hidden; }
+.stat::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); }
+.stat:nth-child(2)::before { background: var(--teal); }
+.stat:nth-child(3)::before { background: var(--amber); }
+.stat:nth-child(4)::before { background: var(--ok); }
+.stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.stat .value { color: var(--navy); }
+.progress > i { background: var(--grad); }
+
+/* Presensi */
+.att-item:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.att-item.on { background: linear-gradient(135deg, #f0fdf4, #ecfdf5); }
+.att-item.on .tick { animation: centang .22s ease-out; }
+@keyframes centang { 0% { transform: scale(.6); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* Status jadwal, tab, foto */
+.status-line.ok { background: linear-gradient(90deg, #f0fdf4, #fff); }
+.status-line.info { background: linear-gradient(90deg, #eff6ff, #fff); }
+.status-line.warn { background: linear-gradient(90deg, #fffbeb, #fff); }
+.status-line.err { background: linear-gradient(90deg, #fef2f2, #fff); }
+.tabs a.active { border-image: var(--grad) 1; }
+.upload-box:hover { transform: translateY(-1px); }
+.photo { transition: transform .15s, box-shadow .15s; }
+.photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.action-card .btn-primary { min-width: 180px; }
+
+/* Masuk halus saat halaman berganti */
+#app > * { animation: muncul .35s ease-out both; }
+@keyframes muncul { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 860px) {
+  .home { grid-template-columns: 1fr; padding-top: 32px; }
+  .today-card { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app > *, .att-item.on .tick, .chip-live::before { animation: none !important; }
+  .today-card { transform: none; }
+  .btn, .report-item, .stat, .att-item, .photo { transform: none !important; }
+}
+
 /* ===================== REPORT DOCUMENT (A4) ===================== */
 .doc-toolbar { position: sticky; top: var(--topbar-h); z-index: 5; background: var(--bg); padding: 10px 0; }
 .doc-scroll { overflow-x: auto; padding-bottom: 8px; }
@@ -624,25 +757,36 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   async function halAwal() {
     const sek = S.sekolah || {};
     const tombol = S.user
-      ? '<a class="btn btn-primary" href="' + berandaUntuk(S.user.peran) + '">Buka Halaman Saya</a>'
-      : '<a class="btn btn-primary" href="#/login">Masuk ke Sistem</a>';
+      ? '<a class="btn btn-primary btn-lg" href="' + berandaUntuk(S.user.peran) + '">Buka Halaman Saya <span aria-hidden="true">→</span></a>'
+      : '<a class="btn btn-primary btn-lg" href="#/login">Masuk ke Sistem <span aria-hidden="true">→</span></a>';
     app.innerHTML =
       '<div class="home">' +
-      '<div class="home-head"><div><div class="eyebrow" id="h-sekolah">' + esc(sek.namaSekolah || '') + '</div>' +
-      '<h1>Jadwal Ekskul Hari Ini</h1><div class="date" id="h-tanggal">' + esc(fmtTgl(hariIniLokal())) + '</div></div>' + tombol + '</div>' +
-      '<div class="card"><ul class="sched-list" id="h-hariini"><li class="sched-empty">Memuat jadwal…</li></ul></div>' +
-      '<div class="card"><details class="all-sched"><summary>Semua jadwal ekskul</summary><ul class="sched-list" id="h-semua"></ul></details></div>' +
+      '<section class="home-intro">' +
+      '<div class="chip-row"><span class="chip chip-soft" id="h-ta">' + esc(sek.tahunAjaran ? 'TA ' + sek.tahunAjaran : 'Ekstrakurikuler') + '</span>' +
+      '<span class="chip-text" id="h-tanggal">' + esc(fmtTgl(hariIniLokal())) + '</span></div>' +
+      '<h1 class="home-title">Laporan ekskul <span class="grad-text">cepat, rapi,</span> dan siap cetak.</h1>' +
+      '<p class="home-lead"><span id="h-sekolah">' + esc(sek.namaSekolah || '') + '</span> · Presensi siswa, materi, dan foto kegiatan tercatat setiap pertemuan, lalu tersusun otomatis menjadi laporan bulanan.</p>' +
+      '<div class="row">' + tombol + '<a class="btn btn-light btn-lg" href="#semua-jadwal" id="h-lihat">Lihat Semua Jadwal</a></div>' +
+      '<ul class="ticks"><li>Sesuai jadwal ekskul</li><li>Foto bukti kegiatan</li><li>Laporan bulanan A4</li></ul>' +
+      '</section>' +
+      '<section class="card today-card"><div class="today-head"><h2>Jadwal hari ini</h2><span class="chip chip-live" id="h-jumlah">Memuat…</span></div>' +
+      '<ul class="sched-list" id="h-hariini"><li class="sched-empty">Memuat jadwal…</li></ul></section>' +
+      '<section class="card all-card" id="semua-jadwal"><details class="all-sched" id="h-details"><summary>Semua jadwal ekskul</summary><ul class="sched-list" id="h-semua"></ul></details></section>' +
       '</div>';
+    $('#h-lihat').onclick = ev => { ev.preventDefault(); const d = $('#h-details'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-    const baris = e => '<li><div><div class="nm">' + esc(e.nama) + '</div>' + (e.tempat ? '<small>' + esc(e.tempat) + '</small>' : '') + '</div>' +
-      '<div class="tm">' + esc(e.jam || '') + (e.hariTeks ? '<small>' + esc(e.hariTeks) + '</small>' : '') + '</div></li>';
+    let nomorWarna = 0;
+    const baris = e => '<li><span class="sched-ico c' + (nomorWarna++ % 4) + '" aria-hidden="true">' + esc(inisial(e.nama)) + '</span>' +
+      '<div class="sched-main"><div class="nm">' + esc(e.nama) + '</div>' + (e.tempat || e.hariTeks ? '<small>' + esc([e.hariTeks, e.tempat].filter(Boolean).join(' · ')) + '</small>' : '') + '</div>' +
+      (e.jam ? '<span class="time-pill">' + esc(e.jam) + '</span>' : '') + '</li>';
     try {
       const info = await api('info', {}, false);
       S.sekolah = info.sekolah; store.set('sekolah', info.sekolah);
       renderHeader();
       const el = $('#h-hariini');
       if (!el) return;
-      $('#h-sekolah').textContent = [info.sekolah.namaSekolah, info.sekolah.tahunAjaran ? 'Tahun Ajaran ' + info.sekolah.tahunAjaran : ''].filter(Boolean).join(' · ');
+      $('#h-sekolah').textContent = info.sekolah.namaSekolah || '';
+      $('#h-ta').textContent = info.sekolah.tahunAjaran ? 'TA ' + info.sekolah.tahunAjaran : 'Ekstrakurikuler';
       $('#h-tanggal').textContent = fmtTgl(info.hariIni);
       const hari = namaHari(info.hariIni);
       const urut = HARI.slice(1).concat(['Minggu']);
@@ -655,6 +799,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
         .sort((a, b) => (a.jam || '').localeCompare(b.jam || '') || a.nama.localeCompare(b.nama));
       el.innerHTML = hariIni.length ? hariIni.map(baris).join('')
         : '<li class="sched-empty">Tidak ada jadwal ekskul hari ' + esc(hari) + '.</li>';
+      $('#h-jumlah').textContent = hariIni.length ? hariIni.length + ' kegiatan' : 'Libur ekskul';
+      $('#h-jumlah').classList.toggle('idle', !hariIni.length);
+      nomorWarna = 0;
       $('#h-semua').innerHTML = list.length ? list.map(e => baris(Object.assign({}, e, { hariTeks: e.hari || '-' }))).join('')
         : '<li class="sched-empty">Belum ada data ekskul.</li>';
     } catch (e) {
