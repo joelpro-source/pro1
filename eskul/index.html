@@ -9,28 +9,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===================== TOKENS ===================== */
+/* =====================================================================
+   TAMPILAN APLIKASI — minimalis, biru & putih
+   ===================================================================== */
 :root {
-  --navy: #0f3d73;
-  --navy-900: #0a2748;
-  --blue: #1a63c2;
-  --blue-50: #eaf2fd;
-  --gold: #f5b82e;
-  --gold-50: #fff6df;
-  --green: #17803d;
-  --green-50: #e6f6ec;
-  --red: #c62828;
-  --red-50: #fdecec;
-  --amber: #a15c00;
-  --amber-50: #fff3df;
-  --ink: #142033;
-  --ink-2: #44526a;
-  --ink-3: #75839a;
-  --line: #dfe5ee;
-  --bg: #f3f6fa;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-line: #bfdbfe;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #94a3b8;
+  --line: #e2e8f0;
+  --line-2: #f1f5f9;
+  --bg: #f8fafc;
   --card: #ffffff;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(16, 32, 60, .06), 0 6px 20px rgba(16, 32, 60, .06);
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --ok-line: #bbf7d0;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --warn-line: #fde68a;
+  --err: #b91c1c;
+  --err-soft: #fef2f2;
+  --err-line: #fecaca;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, .18);
+  --topbar-h: 64px;
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -41,82 +47,81 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--blue); }
+a { color: var(--primary); }
 img { max-width: 100%; }
-.hidden { display: none !important; }
-h1, h2, h3 { line-height: 1.2; margin: 0; }
+.hidden, [hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.25; margin: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-/* ===================== TOPBAR ===================== */
+/* ---------- Topbar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; gap: 20px;
-  padding: 10px 24px;
-  background: var(--navy);
-  color: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+  display: flex; align-items: center; gap: 24px;
+  height: var(--topbar-h); padding: 0 24px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; min-width: 0; }
 .brand-mark {
-  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-  background: var(--gold) center/cover no-repeat;
-  display: grid; place-items: center; font-weight: 800; color: var(--navy); font-size: 15px;
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  background: var(--primary) center/cover no-repeat;
+  display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 13px;
 }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
-.brand-text strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-text small { font-size: 11.5px; opacity: .75; }
-.nav { display: flex; gap: 4px; margin-left: auto; }
+.brand-text strong { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-text small { font-size: 12px; color: var(--ink-2); }
+.nav { display: flex; gap: 2px; margin-left: auto; }
 .nav a {
-  color: rgba(255, 255, 255, .82); text-decoration: none; font-weight: 600; font-size: 14px;
-  padding: 8px 12px; border-radius: 9px; white-space: nowrap;
+  color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 14px;
+  padding: 8px 12px; border-radius: 8px; white-space: nowrap;
 }
-.nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-.nav a.active { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 -2px 0 var(--gold); }
-.user-box { display: flex; align-items: center; gap: 10px; }
-.user-chip { text-align: right; line-height: 1.25; }
-.user-chip strong { display: block; font-size: 13.5px; }
-.role-badge {
-  display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
-  background: var(--gold); color: var(--navy-900); padding: 1px 8px; border-radius: 99px;
-}
-.nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
-.nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; border-radius: 2px; }
+.nav a:hover { color: var(--ink); background: var(--line-2); }
+.nav a.active { color: var(--primary-strong); background: var(--primary-soft); }
+.user-box { display: flex; align-items: center; gap: 12px; }
+.user-chip { text-align: right; line-height: 1.3; }
+.user-chip strong { display: block; font-size: 13.5px; font-weight: 600; }
+.role-badge { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; border-radius: 8px; }
+.nav-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 4px 0; border-radius: 2px; }
 
-/* ===================== LAYOUT ===================== */
-.container { max-width: 1100px; margin: 0 auto; padding: 28px 24px 64px; }
-.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.page-head h1 { font-size: 24px; font-weight: 800; color: var(--navy-900); }
-.page-head p { margin: 4px 0 0; color: var(--ink-2); }
+/* ---------- Layout ---------- */
+.container { max-width: 1040px; margin: 0 auto; padding: 36px 24px 72px; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.page-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -.2px; }
+.page-head p { margin: 6px 0 0; color: var(--ink-2); max-width: 62ch; }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow); padding: 20px;
+  box-shadow: var(--shadow); padding: 24px;
 }
-.card + .card { margin-top: 16px; }
-.card h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--navy-900); }
+.card + .card, .card + form, form > .card + .card { margin-top: 16px; }
+.card h2 { font-size: 15.5px; font-weight: 700; margin-bottom: 16px; }
 .grid { display: grid; gap: 16px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.muted { color: var(--ink-3); }
+.muted { color: var(--ink-2); }
 .small { font-size: 13px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .spacer { flex: 1; }
 
-/* ===================== FORM ===================== */
+/* ---------- Form ---------- */
 label.field { display: block; }
 .field > span { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
-.field .hint { font-size: 12px; color: var(--ink-3); margin-top: 4px; font-weight: 400; }
+.field .hint { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; font-weight: 400; }
 input[type=text], input[type=password], input[type=date], input[type=month], input[type=search], input[type=time],
 select, textarea {
   width: 100%; font: inherit; color: var(--ink);
   padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
   transition: border-color .15s, box-shadow .15s;
 }
-textarea { resize: vertical; min-height: 96px; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26, 99, 194, .15); }
-input:disabled, select:disabled, textarea:disabled { background: #f6f8fb; color: var(--ink-3); }
+textarea { resize: vertical; min-height: 104px; }
+input::placeholder, textarea::placeholder { color: var(--ink-3); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
+input:disabled, select:disabled, textarea:disabled { background: var(--bg); color: var(--ink-2); }
 .check-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .check-pill { position: relative; }
 .check-pill input { position: absolute; opacity: 0; }
@@ -124,156 +129,181 @@ input:disabled, select:disabled, textarea:disabled { background: #f6f8fb; color:
   display: inline-block; padding: 7px 13px; border: 1px solid var(--line); border-radius: 99px;
   font-size: 13.5px; font-weight: 600; cursor: pointer; background: #fff; color: var(--ink-2);
 }
-.check-pill input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
-.check-pill input:focus-visible + span { box-shadow: 0 0 0 3px rgba(26, 99, 194, .25); }
+.check-pill input:checked + span { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary-strong); }
+.check-pill input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
 
-/* ===================== BUTTONS ===================== */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font: inherit; font-weight: 700; font-size: 14px;
+  font: inherit; font-weight: 600; font-size: 14px;
   padding: 10px 18px; border-radius: 10px; border: 1px solid transparent;
   cursor: pointer; text-decoration: none; white-space: nowrap;
-  transition: transform .05s, background .15s, box-shadow .15s;
+  transition: background .15s, border-color .15s, color .15s;
 }
-.btn:active { transform: translateY(1px); }
-.btn:disabled { opacity: .55; cursor: not-allowed; }
-.btn-primary { background: var(--blue); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: #1554a6; }
-.btn-gold { background: var(--gold); color: var(--navy-900); }
-.btn-gold:hover:not(:disabled) { background: #e9aa1c; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-strong); }
+.btn-gold { background: var(--primary-soft); color: var(--primary-strong); border-color: var(--primary-line); }
+.btn-gold:hover:not(:disabled) { background: #dbeafe; }
 .btn-light { background: #fff; color: var(--ink); border-color: var(--line); }
-.btn-light:hover:not(:disabled) { background: #f6f8fb; }
-.btn-green { background: var(--green); color: #fff; }
-.btn-danger { background: #fff; color: var(--red); border-color: #f2c4c4; }
-.btn-danger:hover { background: var(--red-50); }
-.btn-ghost-light { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .25); }
-.btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
-.btn-lg { padding: 13px 24px; font-size: 15.5px; }
+.btn-light:hover:not(:disabled) { background: var(--bg); }
+.btn-green { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+.btn-green:hover:not(:disabled) { background: #dcfce7; }
+.btn-danger { background: #fff; color: var(--err); border-color: var(--err-line); }
+.btn-danger:hover { background: var(--err-soft); }
+.btn-ghost-light { background: #fff; color: var(--ink-2); border-color: var(--line); }
+.btn-ghost-light:hover { color: var(--ink); background: var(--bg); }
+.btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+.btn-lg { padding: 12px 22px; font-size: 15px; }
 .btn-block { width: 100%; }
 
-/* ===================== ALERTS / BADGES ===================== */
-.alert { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; border: 1px solid; font-size: 14px; }
+/* ---------- Alerts / badges ---------- */
+.alert { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; border: 1px solid; font-size: 14px; }
 .alert strong { display: block; margin-bottom: 2px; }
-.alert-ok { background: var(--green-50); border-color: #bfe5cc; color: #0f5a2a; }
-.alert-info { background: var(--blue-50); border-color: #c5dbf8; color: #0f3d73; }
-.alert-warn { background: var(--amber-50); border-color: #f4d6a3; color: #6d3f00; }
-.alert-err { background: var(--red-50); border-color: #f2c4c4; color: #8a1c1c; }
-.alert .ico { font-size: 18px; line-height: 1.2; }
-.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
-.b-ok { background: var(--green-50); color: var(--green); }
-.b-err { background: var(--red-50); color: var(--red); }
-.b-warn { background: var(--amber-50); color: var(--amber); }
-.b-info { background: var(--blue-50); color: var(--blue); }
-.b-mute { background: #eef1f5; color: var(--ink-3); }
+.alert-ok { background: var(--ok-soft); border-color: var(--ok-line); color: #14532d; }
+.alert-info { background: var(--primary-soft); border-color: var(--primary-line); color: #1e3a8a; }
+.alert-warn { background: var(--warn-soft); border-color: var(--warn-line); color: #78350f; }
+.alert-err { background: var(--err-soft); border-color: var(--err-line); color: #7f1d1d; }
+.alert .ico { font-size: 16px; line-height: 1.3; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.b-ok { background: var(--ok-soft); color: var(--ok); }
+.b-err { background: var(--err-soft); color: var(--err); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-info { background: var(--primary-soft); color: var(--primary-strong); }
+.b-mute { background: var(--line-2); color: var(--ink-2); }
 
-/* ===================== LANDING ===================== */
-.hero {
-  background:
-    radial-gradient(1200px 400px at 85% -10%, rgba(245, 184, 46, .22), transparent 60%),
-    linear-gradient(150deg, var(--navy-900), var(--navy) 55%, #164f91);
-  color: #fff; padding: 72px 24px 96px;
+/* Status tipis di halaman lapor */
+.status-line {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 16px;
+  padding: 10px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.45;
+  background: var(--bg); border: 1px solid var(--line); color: var(--ink-2);
 }
-.hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
-.eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-.hero h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; letter-spacing: -.5px; }
-.hero h1 em { font-style: normal; color: var(--gold); }
-.hero p.lead { font-size: 17px; color: rgba(255, 255, 255, .85); margin: 16px 0 28px; max-width: 560px; }
-.hero-card { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); border-radius: 18px; padding: 22px; backdrop-filter: blur(4px); }
-.hero-card h3 { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-.sched-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.sched-list li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .07); font-size: 14px; }
-.sched-list li.today { background: rgba(245, 184, 46, .2); box-shadow: inset 3px 0 0 var(--gold); }
-.sched-list small { color: rgba(255, 255, 255, .7); }
-.features { max-width: 1100px; margin: -56px auto 0; padding: 0 24px 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; }
-.feature { background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); }
-.feature .f-ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-50); font-size: 20px; margin-bottom: 12px; }
-.feature h3 { font-size: 15px; margin-bottom: 6px; }
-.feature p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.status-line .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; background: var(--ink-3); }
+.status-line b { color: var(--ink); font-weight: 600; }
+.status-line.ok { background: var(--ok-soft); border-color: var(--ok-line); }
+.status-line.ok .dot { background: var(--ok); }
+.status-line.warn { background: var(--warn-soft); border-color: var(--warn-line); }
+.status-line.warn .dot { background: var(--warn); }
+.status-line.err { background: var(--err-soft); border-color: var(--err-line); }
+.status-line.err .dot { background: var(--err); }
+.status-line.info { background: var(--primary-soft); border-color: var(--primary-line); }
+.status-line.info .dot { background: var(--primary); }
+.status-line .extra { display: block; color: var(--ink-2); margin-top: 2px; }
 
-/* ===================== LOGIN ===================== */
-.login-wrap { min-height: calc(100vh - 58px); display: grid; place-items: center; padding: 32px 16px; }
-.login-card { width: 100%; max-width: 400px; }
-.login-card .card { padding: 28px; }
-.login-card h1 { font-size: 22px; font-weight: 800; color: var(--navy-900); }
-.role-row { display: flex; gap: 6px; margin: 14px 0 20px; flex-wrap: wrap; }
+/* ---------- Beranda ---------- */
+.home { max-width: 720px; margin: 0 auto; padding: 40px 24px 72px; display: grid; gap: 16px; }
+.home-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.home-head .eyebrow { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.home-head h1 { font-size: 24px; font-weight: 700; margin-top: 2px; }
+.home-head .date { color: var(--ink-2); margin-top: 4px; font-size: 14px; }
+.sched-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.sched-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line-2); }
+.sched-list li:first-child { border-top: 0; padding-top: 0; }
+.sched-list li:last-child { padding-bottom: 0; }
+.sched-list .nm { font-weight: 600; }
+.sched-list small { display: block; color: var(--ink-2); font-size: 13px; }
+.sched-list .tm { text-align: right; font-size: 14px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sched-empty { color: var(--ink-2); font-size: 14px; padding: 4px 0; }
+details.all-sched summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-2); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+details.all-sched summary::-webkit-details-marker { display: none; }
+details.all-sched summary::after { content: '+'; font-size: 18px; color: var(--ink-3); }
+details.all-sched[open] summary::after { content: '–'; }
+details.all-sched[open] summary { margin-bottom: 14px; }
 
-/* ===================== STAT ===================== */
-.stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
-.stat .label { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
-.stat .value { font-size: 28px; font-weight: 800; color: var(--navy-900); margin-top: 2px; }
-.stat .value small { font-size: 14px; color: var(--ink-3); font-weight: 600; }
+/* ---------- Login ---------- */
+.login-wrap { min-height: calc(100vh - var(--topbar-h)); display: grid; place-items: center; padding: 32px 16px; }
+.login-card { width: 100%; max-width: 380px; }
+.login-card .card { padding: 32px 28px; }
+.login-card h1 { font-size: 22px; font-weight: 700; }
+.login-card .sub { margin: 6px 0 24px; color: var(--ink-2); font-size: 14px; }
 
-/* ===================== ATTENDANCE ===================== */
-.att-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-.att-count { font-weight: 700; font-size: 14px; }
-.att-count b { color: var(--green); }
-.att-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
-.att-item { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; user-select: none; transition: background .12s, border-color .12s; }
+/* ---------- Stat ---------- */
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.stat .label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.stat .value { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.stat .value small { font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+
+/* ---------- Presensi ---------- */
+.att-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.att-toolbar input[type=search] { flex: 1 1 220px; min-width: 0; }
+.att-count { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.att-count b { color: var(--ok); }
+.att-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.att-item { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; user-select: none; transition: background .12s, border-color .12s; }
+.att-item:hover { border-color: #cbd5e1; }
 .att-item input { position: absolute; opacity: 0; pointer-events: none; }
-.att-item .tick { width: 26px; height: 26px; border-radius: 8px; border: 2px solid #c3ccd9; flex-shrink: 0; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 14px; }
+.att-item .tick { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #cbd5e1; flex-shrink: 0; display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 13px; background: #fff; }
 .att-item .who { min-width: 0; }
-.att-item .who strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.att-item .who small { color: var(--ink-3); font-size: 12px; }
-.att-item .state { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
-.att-item.on { background: var(--green-50); border-color: #9fd6b2; }
-.att-item.on .tick { background: var(--green); border-color: var(--green); }
-.att-item.on .state { color: var(--green); }
-.att-item input:focus-visible ~ .tick { box-shadow: 0 0 0 3px rgba(23, 128, 61, .3); }
-.att-list.disabled .att-item { cursor: default; opacity: .8; }
+.att-item .who strong { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.att-item .who small { color: var(--ink-2); font-size: 12.5px; }
+.att-item .state { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ok); }
+.att-item.on { background: var(--ok-soft); border-color: var(--ok-line); }
+.att-item.on .tick { background: var(--ok); border-color: var(--ok); }
+.att-item input:focus-visible ~ .tick { box-shadow: 0 0 0 3px rgba(21, 128, 61, .25); }
+.att-list.disabled .att-item { cursor: default; }
+.att-none { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; padding: 12px 2px; }
 
-/* ===================== PHOTOS ===================== */
+/* Bilah aksi kirim laporan */
+.action-bar { display: flex; align-items: center; gap: 12px; }
+.action-bar .btn { margin-left: auto; }
+.action-bar .sum { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.action-bar .sum b { color: var(--ink); }
+
+/* ---------- Foto ---------- */
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.photo { position: relative; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: #e8edf4; border: 1px solid var(--line); }
+.photo { position: relative; aspect-ratio: 4/3; max-width: 100%; border-radius: 10px; overflow: hidden; background: var(--line-2); border: 1px solid var(--line); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo .rm { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .6); color: #fff; font-size: 16px; cursor: pointer; line-height: 1; }
-.photo .tag { position: absolute; left: 6px; bottom: 6px; font-size: 11px; background: rgba(0, 0, 0, .55); color: #fff; padding: 2px 7px; border-radius: 6px; }
-.upload-box { aspect-ratio: 4/3; border: 2px dashed #b9c6d8; border-radius: 12px; display: grid; place-items: center; text-align: center; cursor: pointer; color: var(--ink-2); font-size: 13px; font-weight: 600; background: #fafcff; padding: 8px; }
-.upload-box:hover { border-color: var(--blue); color: var(--blue); }
-.upload-box .big { font-size: 26px; display: block; }
+.photo .rm { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(15, 23, 42, .6); color: #fff; font-size: 16px; cursor: pointer; line-height: 1; }
+.photo .tag { position: absolute; left: 6px; bottom: 6px; font-size: 11px; background: rgba(15, 23, 42, .55); color: #fff; padding: 2px 7px; border-radius: 6px; }
+.upload-box { aspect-ratio: 4/3; max-width: 100%; border: 1.5px dashed #cbd5e1; border-radius: 10px; display: grid; place-items: center; text-align: center; cursor: pointer; color: var(--ink-2); font-size: 13px; font-weight: 600; background: var(--bg); padding: 8px; }
+.upload-box:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.upload-box .big { font-size: 22px; display: block; margin-bottom: 2px; }
 
-/* ===================== LIST / TABLE ===================== */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+/* ---------- Tabel & daftar ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tbl th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-3); background: #f7f9fc; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.tbl td { padding: 10px 12px; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+.tbl th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: var(--ink-2); background: var(--bg); padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 12px 14px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
 .tbl tr:last-child td { border-bottom: 0; }
 .tbl tr.click { cursor: pointer; }
-.tbl tr.click:hover td { background: #f7faff; }
+.tbl tr.click:hover td { background: var(--bg); }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
-.progress { height: 8px; background: #e9eef5; border-radius: 99px; overflow: hidden; min-width: 80px; }
-.progress > i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+.progress { height: 6px; background: var(--line-2); border-radius: 99px; overflow: hidden; min-width: 80px; margin-top: 4px; }
+.progress > i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
 
-.report-list { display: grid; gap: 10px; }
-.report-item { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
-.report-item:hover { border-color: #b8cbe6; background: #fbfdff; }
-.report-item .thumb { width: 96px; height: 72px; border-radius: 9px; background: #e8edf4 center/cover no-repeat; }
-.report-item h3 { font-size: 15px; margin-bottom: 2px; }
+.report-list { display: grid; gap: 8px; }
+.report-item { display: grid; grid-template-columns: 88px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.report-item:hover { border-color: #cbd5e1; background: var(--bg); }
+.report-item .thumb { width: 88px; height: 66px; border-radius: 8px; background: var(--line-2) center/cover no-repeat; }
+.report-item h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
 .report-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.empty { text-align: center; padding: 40px 16px; color: var(--ink-3); }
-.empty .big { font-size: 34px; display: block; margin-bottom: 6px; }
+.empty { text-align: center; padding: 40px 16px; color: var(--ink-2); }
+.empty .big { font-size: 28px; display: block; margin-bottom: 6px; opacity: .7; }
 
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
-.tabs a { padding: 9px 14px; font-weight: 700; font-size: 14px; color: var(--ink-2); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-.tabs a.active { color: var(--navy); border-color: var(--gold); }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 10px 14px; font-weight: 600; font-size: 14px; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--ink); }
+.tabs a.active { color: var(--primary-strong); border-color: var(--primary); }
 
-/* ===================== MODAL / TOAST / LOADING ===================== */
-.modal { position: fixed; inset: 0; z-index: 50; background: rgba(10, 25, 45, .55); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
-.modal-card { background: #fff; border-radius: 16px; width: 100%; max-width: 640px; max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+/* ---------- Modal / toast / loading ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, .45); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+.modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 640px; max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: var(--shadow-lg); }
 .modal-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 1; }
-.modal-head h2 { font-size: 17px; flex: 1; }
-.modal-close { border: 0; background: #f1f4f8; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+.modal-head h2 { font-size: 16.5px; font-weight: 700; flex: 1; }
+.modal-close { border: 0; background: var(--line-2); width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--ink-2); }
 .modal-body { padding: 20px; }
-.modal-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--line); background: #fafbfd; position: sticky; bottom: 0; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); z-index: 70; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100vw - 32px); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.modal-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--bg); position: sticky; bottom: 0; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); z-index: 70; background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 10px; font-weight: 500; font-size: 14px; opacity: 0; pointer-events: none; transition: .22s; max-width: calc(100vw - 32px); box-shadow: 0 10px 30px rgba(15, 23, 42, .2); }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.toast.ok { background: var(--green); }
-.toast.err { background: var(--red); }
-.loading { position: fixed; inset: 0; z-index: 60; background: rgba(243, 246, 250, .7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-weight: 700; color: var(--navy); }
-.spinner { width: 40px; height: 40px; border-radius: 50%; border: 4px solid #cfdcee; border-top-color: var(--blue); animation: spin .8s linear infinite; }
+.toast.ok { background: var(--ok); }
+.toast.err { background: var(--err); }
+.loading { position: fixed; inset: 0; z-index: 60; background: rgba(248, 250, 252, .7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-weight: 600; color: var(--ink-2); font-size: 14px; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--primary-line); border-top-color: var(--primary); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .spinner { animation-duration: 2s; } }
 
 /* ===================== REPORT DOCUMENT (A4) ===================== */
-.doc-toolbar { position: sticky; top: 58px; z-index: 5; background: var(--bg); padding: 10px 0; }
+.doc-toolbar { position: sticky; top: var(--topbar-h); z-index: 5; background: var(--bg); padding: 10px 0; }
 .doc-scroll { overflow-x: auto; padding-bottom: 8px; }
 .doc {
   width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #000;
@@ -313,27 +343,33 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 960px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .features { grid-template-columns: repeat(2, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-toggle { display: block; margin-left: auto; }
   .nav, .user-box { display: none; }
-  .topbar.open { flex-wrap: wrap; }
-  .topbar.open .nav { display: flex; flex-direction: column; width: 100%; order: 3; margin: 6px 0 0; }
-  .topbar.open .user-box { display: flex; width: 100%; order: 4; justify-content: space-between; padding: 8px 0 4px; border-top: 1px solid rgba(255, 255, 255, .15); }
+  .topbar.open { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; }
+  .topbar.open .nav { display: flex; flex-direction: column; width: 100%; order: 3; margin: 4px 0 0; }
+  .topbar.open .user-box { display: flex; width: 100%; order: 4; justify-content: space-between; padding: 12px 0 0; border-top: 1px solid var(--line); }
   .user-chip { text-align: left; }
+  /* bilah kirim laporan menempel di bawah layar */
+  .action-card {
+    position: sticky; bottom: 0; z-index: 20;
+    margin-left: -24px; margin-right: -24px; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0;
+    padding: 12px 24px calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, .08);
+  }
+  .action-bar .btn { flex: 1; max-width: 260px; margin-left: auto; }
 }
 @media (max-width: 640px) {
-  .container { padding: 20px 16px 48px; }
-  .topbar { padding: 10px 16px; }
-  .hero { padding: 44px 16px 80px; }
-  .features { grid-template-columns: 1fr; padding: 0 16px 48px; }
+  .container { padding: 24px 16px 40px; }
+  .home { padding: 24px 16px 48px; }
+  .topbar { padding: 0 16px; gap: 12px; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .report-item { grid-template-columns: 72px 1fr; }
-  .report-item .thumb { width: 72px; height: 56px; }
+  .report-item .thumb { width: 72px; height: 54px; }
   .report-item .meta { grid-column: 1 / -1; }
-  .card { padding: 16px; }
-  .doc-toolbar { top: 58px; }
+  .card { padding: 18px 16px; }
+  .action-card { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .att-list { grid-template-columns: 1fr; }
 }
 
 /* ===================== PRINT ===================== */
@@ -350,7 +386,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   .page-break { break-before: page; }
 }
 </style>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f3d73'/><path d='M18 20h28M18 32h28M18 44h18' stroke='%23f5b82e' stroke-width='6' stroke-linecap='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><path d='M18 20h28M18 32h28M18 44h18' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/></svg>">
 </head>
 <body>
   <header class="topbar no-print" id="topbar">
@@ -587,29 +623,27 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   /* ============================ HALAMAN AWAL ============================ */
   async function halAwal() {
     const sek = S.sekolah || {};
+    const tombol = S.user
+      ? '<a class="btn btn-primary" href="' + berandaUntuk(S.user.peran) + '">Buka Halaman Saya</a>'
+      : '<a class="btn btn-primary" href="#/login">Masuk ke Sistem</a>';
     app.innerHTML =
-      '<section class="hero"><div class="hero-inner"><div>' +
-      '<span class="eyebrow" id="h-eyebrow">' + esc(sek.namaSekolah || '') + '</span>' +
-      '<h1>Laporan Kegiatan <em>Ekstrakurikuler</em></h1>' +
-      '<p class="lead">Catat presensi siswa, materi, dan dokumentasi foto setiap pertemuan ekskul, lalu cetak laporan bulanan hanya dengan beberapa klik.</p>' +
-      '<div class="row">' + (S.user
-        ? '<a class="btn btn-gold btn-lg" href="' + berandaUntuk(S.user.peran) + '">Buka Halaman Saya →</a>'
-        : '<a class="btn btn-gold btn-lg" href="#/login">Masuk ke Sistem →</a>') +
-      '<span class="muted" style="color:rgba(255,255,255,.7)" id="h-ta">' + (sek.tahunAjaran ? 'Tahun Ajaran ' + esc(sek.tahunAjaran) : '') + '</span></div>' +
-      '</div><div class="hero-card"><h3>Jadwal Ekskul</h3><ul class="sched-list" id="h-jadwal"><li><small>Memuat jadwal…</small></li></ul></div></div></section>' +
-      '<section class="features">' +
-      fitur('👥', 'Login per peran', 'Akun terpisah untuk Guru pembina, Admin, dan Kepala Sekolah.') +
-      fitur('✅', 'Presensi cepat', 'Centang kehadiran siswa atau gunakan tombol “Tandai Semua Hadir”.') +
-      fitur('📅', 'Sesuai jadwal', 'Laporan hanya bisa diisi pada hari jadwal, kecuali ada izin khusus dari admin.') +
-      fitur('🖨️', 'Laporan bulanan', 'Rekap kegiatan & kehadiran siap cetak atau disimpan sebagai PDF.') +
-      '</section>';
+      '<div class="home">' +
+      '<div class="home-head"><div><div class="eyebrow" id="h-sekolah">' + esc(sek.namaSekolah || '') + '</div>' +
+      '<h1>Jadwal Ekskul Hari Ini</h1><div class="date" id="h-tanggal">' + esc(fmtTgl(hariIniLokal())) + '</div></div>' + tombol + '</div>' +
+      '<div class="card"><ul class="sched-list" id="h-hariini"><li class="sched-empty">Memuat jadwal…</li></ul></div>' +
+      '<div class="card"><details class="all-sched"><summary>Semua jadwal ekskul</summary><ul class="sched-list" id="h-semua"></ul></details></div>' +
+      '</div>';
 
+    const baris = e => '<li><div><div class="nm">' + esc(e.nama) + '</div>' + (e.tempat ? '<small>' + esc(e.tempat) + '</small>' : '') + '</div>' +
+      '<div class="tm">' + esc(e.jam || '') + (e.hariTeks ? '<small>' + esc(e.hariTeks) + '</small>' : '') + '</div></li>';
     try {
       const info = await api('info', {}, false);
       S.sekolah = info.sekolah; store.set('sekolah', info.sekolah);
       renderHeader();
-      $('#h-eyebrow').textContent = info.sekolah.namaSekolah || '';
-      $('#h-ta').textContent = info.sekolah.tahunAjaran ? 'Tahun Ajaran ' + info.sekolah.tahunAjaran : '';
+      const el = $('#h-hariini');
+      if (!el) return;
+      $('#h-sekolah').textContent = [info.sekolah.namaSekolah, info.sekolah.tahunAjaran ? 'Tahun Ajaran ' + info.sekolah.tahunAjaran : ''].filter(Boolean).join(' · ');
+      $('#h-tanggal').textContent = fmtTgl(info.hariIni);
       const hari = namaHari(info.hariIni);
       const urut = HARI.slice(1).concat(['Minggu']);
       const list = info.ekskul.slice().sort((a, b) => {
@@ -617,20 +651,16 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
         const ib = Math.min.apply(null, b.hari.split(', ').map(h => urut.indexOf(h)).concat([9]));
         return ia - ib || a.nama.localeCompare(b.nama);
       });
-      $('#h-jadwal').innerHTML = list.length ? list.map(e => {
-        const today = e.hari.split(', ').indexOf(hari) >= 0;
-        return '<li class="' + (today ? 'today' : '') + '"><span><strong>' + esc(e.nama) + '</strong>' +
-          (e.tempat ? '<br><small>' + esc(e.tempat) + '</small>' : '') + '</span><span style="text-align:right">' +
-          esc(e.hari || '-') + (e.jam ? '<br><small>' + esc(e.jam) + '</small>' : '') +
-          (today ? '<br><small style="color:var(--gold)">● Hari ini</small>' : '') + '</span></li>';
-      }).join('') : '<li><small>Belum ada data ekskul.</small></li>';
+      const hariIni = list.filter(e => e.hari.split(', ').indexOf(hari) >= 0)
+        .sort((a, b) => (a.jam || '').localeCompare(b.jam || '') || a.nama.localeCompare(b.nama));
+      el.innerHTML = hariIni.length ? hariIni.map(baris).join('')
+        : '<li class="sched-empty">Tidak ada jadwal ekskul hari ' + esc(hari) + '.</li>';
+      $('#h-semua').innerHTML = list.length ? list.map(e => baris(Object.assign({}, e, { hariTeks: e.hari || '-' }))).join('')
+        : '<li class="sched-empty">Belum ada data ekskul.</li>';
     } catch (e) {
-      const el = $('#h-jadwal');
-      if (el) el.innerHTML = '<li><small>' + esc(e.message) + '</small></li>';
+      const el = $('#h-hariini');
+      if (el) el.innerHTML = '<li class="sched-empty">' + esc(e.message) + '</li>';
     }
-  }
-  function fitur(ico, j, p) {
-    return '<div class="feature"><div class="f-ico">' + ico + '</div><h3>' + j + '</h3><p>' + p + '</p></div>';
   }
 
   /* =============================== LOGIN =============================== */
@@ -638,15 +668,14 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     if (S.user) { location.hash = berandaUntuk(S.user.peran); return; }
     app.innerHTML =
       '<div class="login-wrap"><div class="login-card"><div class="card">' +
-      '<h1>Masuk</h1><p class="muted small" style="margin:6px 0 0">' + esc(S.sekolah.namaSekolah || '') + '</p>' +
-      '<div class="role-row"><span class="badge b-info">Guru</span><span class="badge b-warn">Admin</span><span class="badge b-ok">Kepala Sekolah</span></div>' +
+      '<h1>Masuk</h1><p class="sub">' + esc(S.sekolah.namaSekolah || 'Laporan Ekskul') + '</p>' +
       '<form id="f-login" class="grid" autocomplete="on">' +
       '<label class="field"><span>Username</span><input type="text" name="username" autocomplete="username" required autofocus></label>' +
       '<label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>' +
       '<div id="login-err"></div>' +
       '<button class="btn btn-primary btn-lg btn-block" type="submit">Masuk</button>' +
-      '<p class="muted small" style="margin:0;text-align:center">Peran (Guru / Admin / Kepala Sekolah) dikenali otomatis dari akun Anda.</p>' +
-      '</form></div><p style="text-align:center"><a href="#/">← Kembali ke halaman awal</a></p></div></div>';
+      '<p class="muted small" style="margin:0;text-align:center">Untuk guru, admin, dan kepala sekolah.</p>' +
+      '</form></div><p class="small" style="text-align:center;margin-top:16px"><a href="#/">Lihat jadwal hari ini</a></p></div></div>';
 
     $('#f-login').onsubmit = async ev => {
       ev.preventDefault();
@@ -667,11 +696,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   /* ============================ ISI LAPORAN ============================ */
   async function halLapor() {
     app.innerHTML = '<div class="container"><div class="page-head"><div><h1>Isi Laporan Ekskul</h1>' +
-      '<p>Pilih ekskul dan tanggal kegiatan, tandai kehadiran, tulis materi, lalu unggah foto bukti.</p></div></div>' +
+      '<p>Pilih ekskul dan tanggal, tandai kehadiran, tulis materi, lalu unggah foto.</p></div></div>' +
       '<div class="card"><div class="grid grid-2">' +
       '<label class="field"><span>Ekskul</span><select id="l-eks"><option>Memuat…</option></select></label>' +
       '<label class="field"><span>Tanggal kegiatan</span><input type="date" id="l-tgl"></label>' +
-      '</div><div id="l-jadwal" class="small muted" style="margin-top:8px"></div></div>' +
+      '</div><div id="l-status"></div></div>' +
       '<div id="l-isi"></div></div>';
 
     const data = await daftarEkskul(true);
@@ -705,82 +734,93 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   async function muatFormLaporan(ekskulId, tanggal) {
     const nomor = ++nomorMuat;
     const eks = S.ekskul.ekskul.filter(e => e.id === ekskulId)[0];
-    $('#l-jadwal').innerHTML = eks ? '📅 Jadwal: <b>' + esc(eks.hari.join(', ') || 'belum diatur') + '</b>' +
-      (eks.jam ? ' · ' + esc(eks.jam) : '') + (eks.tempat ? ' · ' + esc(eks.tempat) : '') + ' · Pembina: ' + esc(eks.pembina || '-') : '';
+    const infoJadwal = eks ? 'Jadwal ' + (eks.hari.join(', ') || 'belum diatur') + (eks.jam ? ' · ' + eks.jam : '') +
+      (eks.tempat ? ' · ' + eks.tempat : '') + ' · Pembina: ' + (eks.pembina || '-') : '';
+    const statusBox = $('#l-status');
+    statusBox.innerHTML = '<div class="status-line"><span class="dot"></span><span>Memeriksa jadwal…</span></div>';
     const box = $('#l-isi');
     box.innerHTML = '';
     let d;
     try {
-      d = await api('formLaporan', { ekskulId: ekskulId, tanggal: tanggal }, 'Memeriksa jadwal…');
+      d = await api('formLaporan', { ekskulId: ekskulId, tanggal: tanggal }, false);
       if (nomor !== nomorMuat || !document.body.contains(box)) return; // sudah ada permintaan yang lebih baru
     } catch (e) {
       if (nomor !== nomorMuat) return;
-      box.innerHTML = '<div class="card"><div class="alert alert-err"><span class="ico">⚠️</span><div>' + esc(e.message) + '</div></div></div>';
+      statusBox.innerHTML = '<div class="status-line err"><span class="dot"></span><span>' + esc(e.message) + '</span></div>';
       return;
     }
     const st = d.status;
     const lap = d.laporan;
-    let banner;
-    if (!st.boleh) banner = '<div class="alert alert-err"><span class="ico">🔒</span><div><strong>Laporan belum bisa diisi</strong>' + esc(st.alasan) + '</div></div>';
-    else if (st.mode === 'jadwal') banner = '<div class="alert alert-ok"><span class="ico">✅</span><div><strong>' + esc(fmtTgl(tanggal)) + '</strong>' + esc(st.pesan) + '</div></div>';
-    else if (st.mode === 'izin') banner = '<div class="alert alert-warn"><span class="ico">🔓</span><div><strong>Pengisian di luar jadwal</strong>' + esc(st.pesan) + '</div></div>';
-    else banner = '<div class="alert alert-info"><span class="ico">🛠️</span><div><strong>' + esc(fmtTgl(tanggal)) + '</strong>' + esc(st.pesan) + '</div></div>';
-
-    if (lap) {
-      banner += '<div class="alert alert-info" style="margin-top:10px"><span class="ico">📝</span><div><strong>Laporan untuk tanggal ini sudah ada</strong>' +
-        (st.boleh ? 'Anda sedang mengubah laporan yang sudah tersimpan. ' : '') + 'Terakhir disimpan: ' + esc(lap.diubah || '-') + '</div></div>';
-    }
+    let jenis, judul, pesan;
+    if (!st.boleh) { jenis = 'err'; judul = 'Laporan belum bisa diisi.'; pesan = st.alasan; }
+    else if (st.mode === 'jadwal') { jenis = 'ok'; judul = 'Sesuai jadwal.'; pesan = st.pesan; }
+    else if (st.mode === 'izin') { jenis = 'warn'; judul = 'Di luar jadwal.'; pesan = st.pesan; }
+    else { jenis = 'info'; judul = 'Mode admin.'; pesan = st.pesan; }
+    const tambahan = [infoJadwal];
+    if (lap) tambahan.push((st.boleh ? 'Laporan tanggal ini sudah tersimpan dan sedang Anda ubah' : 'Laporan tanggal ini sudah tersimpan') + ' (terakhir ' + (lap.diubah || '-') + ')');
+    statusBox.innerHTML = '<div class="status-line ' + jenis + '" role="status"><span class="dot"></span><span><b>' + esc(judul) + '</b> ' + esc(pesan) +
+      '<span class="extra">' + esc(tambahan.filter(Boolean).join(' · ')) + '</span></span></div>';
 
     const kunci = !st.boleh;
     const hadirAwal = lap ? lap.hadir : [];
     const siswaHtml = d.siswa.length ? d.siswa.map(s => {
       const on = hadirAwal.indexOf(s.id) >= 0;
-      return '<label class="att-item' + (on ? ' on' : '') + '"><input type="checkbox" value="' + esc(s.id) + '"' + (on ? ' checked' : '') + (kunci ? ' disabled' : '') + '>' +
+      return '<label class="att-item' + (on ? ' on' : '') + '" data-q="' + esc((s.nama + ' ' + (s.kelas || '')).toLowerCase()) + '">' +
+        '<input type="checkbox" value="' + esc(s.id) + '"' + (on ? ' checked' : '') + (kunci ? ' disabled' : '') + '>' +
         '<span class="tick">' + (on ? '✓' : '') + '</span><span class="who"><strong>' + esc(s.nama) + '</strong><small>' + esc(s.kelas || '') + '</small></span>' +
-        '<span class="state">' + (on ? 'HADIR' : 'TIDAK HADIR') + '</span></label>';
-    }).join('') : '<div class="empty" style="grid-column:1/-1"><span class="big">👥</span>Belum ada siswa terdaftar di ekskul ini. Hubungi admin.</div>';
-
-    $('#l-isi').innerHTML =
-      '<div class="card" style="margin-top:16px">' + banner + '</div>' +
-      (kunci && !lap ? '' :
-        '<form id="f-lapor">' +
-        '<div class="card"><h2>1. Kehadiran Siswa</h2>' +
-        '<div class="att-toolbar">' +
-        (kunci ? '' : '<button type="button" class="btn btn-green btn-sm" id="b-semua">✓ Tandai Semua Hadir</button><button type="button" class="btn btn-light btn-sm" id="b-kosong">Kosongkan</button>') +
-        '<span class="spacer"></span><span class="att-count" id="att-count"></span></div>' +
-        '<div class="att-list' + (kunci ? ' disabled' : '') + '" id="att-list">' + siswaHtml + '</div></div>' +
-        '<div class="card"><h2>2. Materi Kegiatan</h2>' +
-        '<label class="field"><span>Materi / kegiatan hari ini <b style="color:var(--red)">*</b></span><textarea id="l-materi" required placeholder="Contoh: Latihan baris-berbaris dan pengenalan sandi morse."' + (kunci ? ' disabled' : '') + '>' + esc(lap ? lap.materi : '') + '</textarea></label>' +
-        '<label class="field" style="margin-top:12px"><span>Catatan (opsional)</span><input type="text" id="l-catatan" placeholder="Contoh: Persiapan lomba bulan depan" value="' + esc(lap ? lap.catatan : '') + '"' + (kunci ? ' disabled' : '') + '></label></div>' +
-        '<div class="card"><h2>3. Foto Bukti Kegiatan</h2>' +
-        '<p class="small muted" style="margin:-6px 0 12px">Minimal 1, maksimal ' + MAKS_FOTO + ' foto. Foto otomatis dikompres agar unggah lebih cepat.</p>' +
-        '<div class="photo-grid" id="foto-grid"></div>' +
-        '<input type="file" id="foto-input" accept="image/*" multiple hidden></div>' +
-        (kunci ? '' : '<div class="card"><div class="row"><span class="small muted" id="ringkas"></span><span class="spacer"></span>' +
-          '<button type="submit" class="btn btn-primary btn-lg">' + (lap ? 'Simpan Perubahan' : 'Kirim Laporan') + '</button></div></div>') +
-        '</form>');
+        '<span class="state">' + (on ? 'Hadir' : '') + '</span></label>';
+    }).join('') + '<div class="att-none" id="att-none" hidden>Tidak ada siswa yang cocok dengan pencarian.</div>'
+      : '<div class="empty" style="grid-column:1/-1">Belum ada siswa terdaftar di ekskul ini. Hubungi admin.</div>';
 
     if (kunci && !lap) return;
+
+    $('#l-isi').innerHTML =
+      '<form id="f-lapor" style="margin-top:16px">' +
+      '<div class="card"><h2>Kehadiran siswa</h2>' +
+      '<div class="att-toolbar">' +
+      (d.siswa.length > 6 ? '<input type="search" id="att-cari" placeholder="Cari nama atau kelas…" aria-label="Cari siswa">' : '') +
+      (kunci ? '' : '<button type="button" class="btn btn-green btn-sm" id="b-semua">✓ Tandai semua hadir</button><button type="button" class="btn btn-light btn-sm" id="b-kosong">Kosongkan</button>') +
+      '</div><div class="att-count" id="att-count" style="margin-bottom:10px"></div>' +
+      '<div class="att-list' + (kunci ? ' disabled' : '') + '" id="att-list">' + siswaHtml + '</div></div>' +
+      '<div class="card"><h2>Materi kegiatan</h2>' +
+      '<label class="field"><span>Materi / kegiatan <b style="color:var(--err)">*</b></span><textarea id="l-materi" required placeholder="Contoh: Latihan baris-berbaris dan pengenalan sandi morse."' + (kunci ? ' disabled' : '') + '>' + esc(lap ? lap.materi : '') + '</textarea></label>' +
+      '<label class="field" style="margin-top:14px"><span>Catatan (opsional)</span><input type="text" id="l-catatan" placeholder="Contoh: Persiapan lomba bulan depan" value="' + esc(lap ? lap.catatan : '') + '"' + (kunci ? ' disabled' : '') + '></label></div>' +
+      '<div class="card"><h2>Foto bukti kegiatan</h2>' +
+      '<p class="small muted" style="margin:-8px 0 14px">Minimal 1, maksimal ' + MAKS_FOTO + ' foto. Foto otomatis dikecilkan agar cepat terunggah.</p>' +
+      '<div class="photo-grid" id="foto-grid"></div>' +
+      '<input type="file" id="foto-input" accept="image/*" multiple hidden></div>' +
+      (kunci ? '' : '<div class="card action-card"><div class="action-bar"><span class="sum" id="ringkas"></span>' +
+        '<button type="submit" class="btn btn-primary btn-lg">' + (lap ? 'Simpan Perubahan' : 'Kirim Laporan') + '</button></div></div>') +
+      '</form>';
 
     // ---- kehadiran ----
     const list = $('#att-list');
     const hitung = () => {
       const cb = $$('input[type=checkbox]', list);
       const n = cb.filter(c => c.checked).length;
-      $('#att-count').innerHTML = 'Hadir: <b>' + n + '</b> / ' + cb.length + (cb.length ? ' · Tidak hadir: ' + (cb.length - n) : '');
-      if ($('#ringkas')) $('#ringkas').textContent = n + ' hadir dari ' + cb.length + ' siswa';
+      $('#att-count').innerHTML = '<b>' + n + '</b> hadir · ' + (cb.length - n) + ' tidak hadir · ' + cb.length + ' siswa';
+      if ($('#ringkas')) $('#ringkas').innerHTML = 'Hadir <b>' + n + '</b> / ' + cb.length;
     };
     const setItem = (c, on) => {
       c.checked = on;
       const item = c.closest('.att-item');
       item.classList.toggle('on', on);
       item.querySelector('.tick').textContent = on ? '✓' : '';
-      item.querySelector('.state').textContent = on ? 'HADIR' : 'TIDAK HADIR';
+      item.querySelector('.state').textContent = on ? 'Hadir' : '';
+    };
+    const cari = $('#att-cari');
+    if (cari) cari.oninput = () => {
+      const q = cari.value.trim().toLowerCase();
+      let ada = 0;
+      $$('.att-item', list).forEach(it => { const cocok = !q || it.dataset.q.indexOf(q) >= 0; it.hidden = !cocok; if (cocok) ada++; });
+      $('#att-none').hidden = ada > 0;
     };
     list.addEventListener('change', e => { if (e.target.type === 'checkbox') { setItem(e.target, e.target.checked); hitung(); } });
     if (!kunci) {
-      $('#b-semua').onclick = () => { $$('input[type=checkbox]', list).forEach(c => setItem(c, true)); hitung(); toast('Semua siswa ditandai hadir.'); };
-      $('#b-kosong').onclick = () => { $$('input[type=checkbox]', list).forEach(c => setItem(c, false)); hitung(); };
+      // bila sedang mencari, tombol hanya berlaku untuk siswa yang tampil
+      const tampil = () => $$('input[type=checkbox]', list).filter(c => !c.closest('.att-item').hidden);
+      $('#b-semua').onclick = () => { const cb = tampil(); cb.forEach(c => setItem(c, true)); hitung(); toast(cb.length + ' siswa ditandai hadir.'); };
+      $('#b-kosong').onclick = () => { tampil().forEach(c => setItem(c, false)); hitung(); };
     }
     hitung();
 
@@ -912,9 +952,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       '</tbody></table>' +
       '<div class="photo-grid" style="margin-bottom:16px">' + r.foto.map(id =>
         '<a class="photo" href="' + fotoBesar(id) + '" target="_blank" rel="noopener"><img src="' + fotoUrl(id, 600) + '" alt="Foto kegiatan" loading="lazy"></a>').join('') + '</div>' +
-      '<div class="grid grid-2"><div><h3 style="font-size:14px;margin-bottom:6px;color:var(--green)">Hadir (' + r.hadir.length + ')</h3><ol class="small" style="margin:0;padding-left:20px">' +
+      '<div class="grid grid-2"><div><h3 style="font-size:14px;margin-bottom:6px;color:var(--ok)">Hadir (' + r.hadir.length + ')</h3><ol class="small" style="margin:0;padding-left:20px">' +
       r.hadir.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol></div>' +
-      '<div><h3 style="font-size:14px;margin-bottom:6px;color:var(--red)">Tidak hadir (' + r.tidakHadir.length + ')</h3><ol class="small" style="margin:0;padding-left:20px">' +
+      '<div><h3 style="font-size:14px;margin-bottom:6px;color:var(--err)">Tidak hadir (' + r.tidakHadir.length + ')</h3><ol class="small" style="margin:0;padding-left:20px">' +
       r.tidakHadir.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol></div></div>';
     const foot = (S.user.peran === 'admin' ? '<button class="btn btn-danger" id="d-hapus">Hapus laporan</button><span class="spacer"></span>' : '') +
       (S.user.peran !== 'kepsek' ? '<button class="btn btn-light" id="d-ubah">Buka di form</button>' : '') +
