@@ -1457,9 +1457,10 @@ body {
         kolom: [['Nama', r => '<b>' + esc(r.nama) + '</b>' + (r.nip ? '<br><small class="muted">NIP ' + esc(r.nip) + '</small>' : '')],
           ['Username', r => '<span class="small">' + esc(r.username) + '</span>'],
           ['Peran', r => '<span class="badge ' + (r.peran === 'admin' ? 'b-warn' : r.peran === 'kepsek' ? 'b-ok' : 'b-info') + '">' + esc(PERAN[r.peran] || r.peran) + '</span>'],
-          ['Ekskul diampu', r => { const l = ampu(r); return l.length ? l.map(e => '<span class="tag-eks">' + esc(e.nama) + '</span>').join(' ') : '<span class="muted small">' + (r.peran === 'kepsek' ? '–' : 'Belum ada') + '</span>'; }],
+          ['Ekskul diampu', r => { const l = ampu(r); return l.length ? l.map(e => '<span class="tag-eks">' + esc(e.nama) + '</span>').join(' ') : '<span class="muted small">' + (r.peran === 'guru' ? 'Belum ada' : '–') + '</span>'; }],
           ['Status', r => badgeAktif(r.aktif)]],
-        catatan: 'Klik baris untuk mengubah. Ekskul yang diampu guru bisa dipilih langsung di form pengguna.',
+        ekstra: '<button class="btn btn-light" id="k-hapus-guru" type="button">🗑 Hapus guru tanpa ekskul</button>',
+        catatan: 'Klik baris untuk mengubah. Ekskul yang diampu guru bisa dipilih langsung di form pengguna. Setelah semua pembina ditentukan, gunakan <b>Hapus guru tanpa ekskul</b> untuk merapikan daftar.',
         onEdit(r) {
           r = r || {};
           const punya = r.id ? ampu(r).map(e => e.id) : [];
@@ -1501,6 +1502,14 @@ body {
           nm.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); tambah(); } };
         }
       });
+      $('#k-hapus-guru').onclick = async () => {
+        const calon = ctx.rows.filter(u => u.peran === 'guru' && !ampu(u).length && u.username !== (S.user && S.user.username));
+        if (!calon.length) return toast('Semua guru sudah mengampu ekskul. Tidak ada yang dihapus.', 'ok');
+        if (!confirm('Hapus ' + calon.length + ' akun guru yang tidak mengampu ekskul?\n\n' + calon.map(u => '• ' + u.nama).join('\n') + '\n\nTindakan ini tidak bisa dibatalkan.')) return;
+        const r = await api('hapusGuruTanpaEkskul', {}, 'Menghapus…');
+        toast(r.jumlah + ' akun guru dihapus.', 'ok');
+        router();
+      };
     },
 
     Ekskul(ctx) {

@@ -32,6 +32,13 @@ Website ini memakai 3 layanan gratis:
 5. Atur **hari jadwal** setiap ekskul di tab **Ekskul** (ekskul tanpa jadwal ditandai **Belum diatur** dan belum bisa dilaporkan guru).
 6. Berikan username & password kepada guru. Guru bisa mengganti password sendiri di menu **Akun**.
 
+### Akun guru awal (11 guru sekolah)
+- Saat `setup` dijalankan, akun untuk 11 guru (daftar `GURU_AWAL` di `Code.gs`) dibuat otomatis dengan **password awal `guru123`**. Username = nama depan huruf kecil: `elida`, `saida`, `juliana`, `sophia`, `warren`, `hanna`, `lasma`, `joel`, `mikhael`, `ane`, `yevana`.
+- Admin tinggal membuka tiap guru pembina → centang **Ekskul yang diampu** → **Simpan**.
+- Setelah semua pembina ditentukan, klik **🗑 Hapus guru tanpa ekskul** di tab Pengguna: semua akun guru yang tidak mengampu ekskul dihapus sekaligus (atau hapus satu per satu lewat tombol **Hapus** di form).
+- Minta guru pembina segera mengganti password di menu **Akun**.
+- Ingin mengembalikan guru yang terhapus? Tambah lewat **+ Pengguna**, atau jalankan fungsi **`buatAkunGuruAwal`** dari editor Apps Script (hanya menambahkan yang belum ada).
+
 > Saat `setup` dijalankan, 8 ekskul awal otomatis dibuat: **Basket, Futsal, Tari Tradisional, Modern Dance, Lukis, Ansambel Musik, Koding, Gitar** (daftar bisa diubah di `EKSKUL_AWAL` pada `Code.gs`).
 
 ## Langkah 2 — Terbitkan Apps Script sebagai Aplikasi Web

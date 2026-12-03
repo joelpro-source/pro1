@@ -24,6 +24,29 @@ const ADMIN_AWAL = {
   nama: 'Administrator'
 };
 
+/* =====================================================================
+ *  AKUN GURU AWAL — dibuat otomatis saat setup() (bila belum ada akun guru).
+ *  Password awal semua guru: PASSWORD_GURU_AWAL (minta guru menggantinya
+ *  di menu Akun). Guru yang tidak mengampu ekskul dapat dihapus admin
+ *  lewat Kelola Data → Pengguna → "Hapus guru tanpa ekskul".
+ *  Untuk menambahkan lagi yang belum ada, jalankan buatAkunGuruAwal().
+ * ===================================================================== */
+const PASSWORD_GURU_AWAL = 'guru123';
+const GURU_AWAL = [
+  // [username, nama lengkap]
+  ['elida', 'Elida Tarigan, S.P.'],
+  ['saida', 'Saida Simanjuntak, S.Th.'],
+  ['juliana', 'Juliana Hutapea, S.Pd.'],
+  ['sophia', 'Sophia VC Picauly, S.Kom.'],
+  ['warren', 'Warren Irving Napitupulu, S.Pd.'],
+  ['hanna', 'Hanna Anggi Merlina, S.E.'],
+  ['lasma', 'Lasma Dame Kartini, S.Pd.'],
+  ['joel', 'Joel Boy Kenoly Paais, A.Md.'],
+  ['mikhael', 'Mikhael L. A. Siahaan, S.Pd.'],
+  ['ane', 'Ane Cahya Sihombing, S.Pd.'],
+  ['yevana', 'Yevana Arthika Hutagaol, S.Pd']
+];
+
 const TZ = 'Asia/Jakarta';
 const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const SESI_DETIK = 6 * 60 * 60; // 6 jam
@@ -94,6 +117,8 @@ function setup() {
   // admin awal
   const users = bacaSemua('Users');
   if (!users.some(function (u) { return u.peran === 'admin'; })) buatAkunAdmin();
+  // guru awal (hanya bila belum ada akun guru sama sekali)
+  if (!users.some(function (u) { return u.peran === 'guru'; })) buatAkunGuruAwal();
 
   // daftar ekskul awal
   if (!bacaSemua('Ekskul').length) {
@@ -123,6 +148,21 @@ function buatAkunAdmin() {
   data.aktif = 'TRUE';
   simpanBaris('Users', data);
   Logger.log((ada ? 'Akun admin diperbarui: ' : 'Akun admin dibuat: ') + username);
+}
+
+/** Menambahkan akun guru dari GURU_AWAL yang belum ada (berdasarkan username). */
+function buatAkunGuruAwal() {
+  const ada = {};
+  bacaSemua('Users').forEach(function (u) { ada[u.username.toLowerCase()] = true; });
+  let n = 0;
+  GURU_AWAL.forEach(function (g) {
+    const un = String(g[0]).toLowerCase().replace(/\s+/g, '');
+    if (!un || ada[un]) return;
+    simpanBaris('Users', { id: buatId('Users'), username: un, passwordHash: hashPw(PASSWORD_GURU_AWAL), nama: g[1], nip: '', peran: 'guru', aktif: 'TRUE' });
+    ada[un] = true; n++;
+  });
+  Logger.log(n + ' akun guru dibuat (password awal: ' + PASSWORD_GURU_AWAL + ').');
+  return n;
 }
 
 /* =====================================================================
@@ -172,6 +212,7 @@ const AKSI = {
   dataList: [['admin'], aksiDataList],
   dataSimpan: [['admin'], aksiDataSimpan],
   dataHapus: [['admin'], aksiDataHapus],
+  hapusGuruTanpaEkskul: [['admin'], aksiHapusGuruTanpaEkskul],
   siswaImpor: [['admin'], aksiSiswaImpor],
   pengaturanSimpan: [['admin'], aksiPengaturanSimpan]
 };
@@ -886,7 +927,34 @@ function aksiDataHapus(req, user) {
     if (nama === 'Users' && r.username.toLowerCase() === user.username) gagal('Anda tidak bisa menghapus akun Anda sendiri.');
     if (nama === 'Laporan') pisah(r.foto).forEach(buangFoto);
     hapusBaris(nama, r._row);
+    if (nama === 'Users') lepasDariEkskul_(r.username);
     return true;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Menghapus nama pengguna dari kolom pembina semua ekskul. */
+function lepasDariEkskul_(username) {
+  const un = String(username || '').toLowerCase();
+  bacaSemua('Ekskul').forEach(function (e) {
+    const l = pisah(e.pembina);
+    const sisa = l.filter(function (p) { return p.toLowerCase() !== un; });
+    if (sisa.length !== l.length) { e.pembina = sisa.join(', '); simpanBaris('Ekskul', e); }
+  });
+}
+
+/** Menghapus semua akun ber-peran guru yang tidak tercatat sebagai pembina ekskul mana pun. */
+function aksiHapusGuruTanpaEkskul(req, user) {
+  const lock = kunci();
+  try {
+    const pembina = {};
+    bacaSemua('Ekskul').forEach(function (e) { pisah(e.pembina).forEach(function (p) { pembina[p.toLowerCase()] = true; }); });
+    const target = bacaSemua('Users').filter(function (u) {
+      return u.peran === 'guru' && !pembina[u.username.toLowerCase()] && u.username.toLowerCase() !== user.username;
+    });
+    target.sort(function (a, b) { return b._row - a._row; }).forEach(function (u) { hapusBaris('Users', u._row); });
+    return { jumlah: target.length, nama: target.map(function (u) { return u.nama; }) };
   } finally {
     lock.releaseLock();
   }
