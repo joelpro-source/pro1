@@ -20,6 +20,14 @@ Website ini memakai 3 layanan gratis:
    - Akan muncul permintaan izin → **Tinjau izin** → pilih akun → **Lanjutan** → **Buka (tidak aman)** → **Izinkan**.
    - Setelah selesai, Spreadsheet berisi sheet: `Users`, `Ekskul`, `Siswa`, `Laporan`, `IzinKhusus`, `Pengaturan`.
    - Akun awal: **admin / admin123** (segera ganti di menu *Akun*).
+   - Ingin username/password admin sendiri? Sebelum menjalankan `setup`, ubah bagian **`ADMIN_AWAL`** di baris atas `Code.gs`.
+   - **Lupa password admin** atau ingin menambah admin lain: ubah `ADMIN_AWAL`, lalu jalankan fungsi **`buatAkunAdmin`** dari editor Apps Script.
+
+### Menambahkan akun guru ekskul (oleh admin)
+1. Masuk sebagai admin → menu **Kelola Data** → tab **Pengguna** → **+ Pengguna**.
+2. Isi nama, username, password (min. 6 karakter), pilih peran **Guru** → **Simpan**.
+3. Buka tab **Ekskul** → klik ekskulnya → centang nama guru di **Guru pembina** → **Simpan**.
+4. Berikan username & password kepada guru. Guru bisa mengganti password sendiri di menu **Akun**.
 
 ## Langkah 2 — Terbitkan Apps Script sebagai Aplikasi Web
 
@@ -92,9 +100,10 @@ Menu **Kelola Data**:
 
 ## Laporan Bulanan (Cetak / PDF)
 
-Menu **Laporan Bulanan** → pilih ekskul & bulan → **Tampilkan Laporan** → **Cetak / Simpan PDF**.
+Menu **Laporan Bulanan** → pilih ekskul, bulan, dan **Jenis cetakan** → **Tampilkan Laporan** → **Cetak / Simpan PDF**.
 
-Isi laporan: kop sekolah, identitas ekskul, ringkasan (jadwal, terlaksana, belum lapor, rata-rata kehadiran), daftar kegiatan + materi, rekap kehadiran per siswa (✓/✗ per pertemuan), dokumentasi foto, dan kolom tanda tangan Kepala Sekolah & Pembina.
+- **Laporan bulanan lengkap** (format resmi): kop sekolah, identitas ekskul, ringkasan (jadwal, terlaksana, belum lapor, rata-rata kehadiran), daftar kegiatan + materi, daftar hadir siswa, dokumentasi foto, dan tanda tangan Kepala Sekolah & Pembina.
+- **Daftar hadir siswa**: kop sekolah, identitas ekskul, tabel nama siswa dengan kotak per pertemuan (✓ = hadir, kosong = tidak hadir), **jumlah hadir per siswa**, persentase, baris **jumlah hadir per pertemuan**, dan tanda tangan.
 
 Tips cetak: pada jendela cetak pilih **Ukuran A4**, matikan **Header dan footer**, dan aktifkan **Grafis latar belakang**.
 

@@ -9,9 +9,20 @@
  *  4. Terapkan → Deployment baru → Aplikasi web
  *       - Jalankan sebagai : Saya
  *       - Akses            : Siapa saja
- *  5. Salin URL /exec ke file config.js di website.
+ *  5. Salin URL /exec ke bagian KONFIGURASI di index.html.
  * =====================================================================
  */
+
+/* =====================================================================
+ *  AKUN ADMIN — ubah sesuai keinginan SEBELUM menjalankan setup().
+ *  Lupa password / ingin admin baru? Ubah nilai di bawah lalu jalankan
+ *  fungsi buatAkunAdmin() dari editor Apps Script.
+ * ===================================================================== */
+const ADMIN_AWAL = {
+  username: 'admin',
+  password: 'admin123',
+  nama: 'Administrator'
+};
 
 const TZ = 'Asia/Jakarta';
 const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -79,14 +90,29 @@ function setup() {
 
   // admin awal
   const users = bacaSemua('Users');
-  if (!users.some(function (u) { return u.peran === 'admin'; })) {
-    simpanBaris('Users', {
-      id: buatId('Users'), username: 'admin', passwordHash: hashPw('admin123'),
-      nama: 'Administrator', nip: '', peran: 'admin', aktif: 'TRUE'
-    });
-  }
+  if (!users.some(function (u) { return u.peran === 'admin'; })) buatAkunAdmin();
   folderFoto();
-  Logger.log('Setup selesai. Login awal: admin / admin123 (segera ganti password).');
+  Logger.log('Setup selesai. Login admin: ' + ADMIN_AWAL.username + ' / ' + ADMIN_AWAL.password + ' (segera ganti password).');
+}
+
+/**
+ * Membuat akun admin dari ADMIN_AWAL. Jika username sudah ada, password-nya
+ * diatur ulang dan perannya dijadikan admin (berguna saat lupa password).
+ */
+function buatAkunAdmin() {
+  const username = String(ADMIN_AWAL.username || '').trim().toLowerCase().replace(/\s+/g, '');
+  if (!username || String(ADMIN_AWAL.password || '').length < 6) {
+    throw new Error('Isi ADMIN_AWAL.username dan password (minimal 6 karakter) terlebih dahulu.');
+  }
+  const ada = bacaSemua('Users').filter(function (u) { return u.username.toLowerCase() === username; })[0];
+  const data = ada ? Object.assign({}, ada) : { id: buatId('Users'), nip: '' };
+  data.username = username;
+  data.nama = ADMIN_AWAL.nama || data.nama || 'Administrator';
+  data.passwordHash = hashPw(String(ADMIN_AWAL.password));
+  data.peran = 'admin';
+  data.aktif = 'TRUE';
+  simpanBaris('Users', data);
+  Logger.log((ada ? 'Akun admin diperbarui: ' : 'Akun admin dibuat: ') + username);
 }
 
 /* =====================================================================

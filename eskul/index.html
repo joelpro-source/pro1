@@ -473,6 +473,13 @@ body {
 .ttd .sp { height: 70px; }
 .ttd .nm { font-weight: 700; text-decoration: underline; }
 .doc .legend { font-size: 9.5pt; margin-top: 4px; }
+.doc .daftar-hadir thead th { vertical-align: middle; }
+.doc .daftar-hadir th.tgl-col { width: 30px; font-size: 9.5pt; line-height: 1.15; padding: 3px 2px; }
+.doc .daftar-hadir th .tgl { font-weight: 400; font-size: 8.5pt; }
+.doc .daftar-hadir td.cek { width: 30px; height: 22px; font-size: 12pt; font-weight: 700; padding: 0; vertical-align: middle; }
+.doc .daftar-hadir tr.jumlah td { background: #f1f4f8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc .bordered.mini td, .doc .bordered.mini th { padding: 2px 3px; font-size: 8.5pt; }
+.doc .bordered.mini td.cek { width: 20px; font-size: 10pt; }
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 960px) {
@@ -1134,8 +1141,9 @@ body {
       '<label class="field"><span>Bulan</span><input type="month" id="b-bln" value="' + esc(store.get('bulanCetak') || hariIniLokal().slice(0, 7)) + '"></label>' +
       '<div class="field"><span>&nbsp;</span><button class="btn btn-primary btn-block" id="b-tampil">Tampilkan Laporan</button></div>' +
       '</div><div class="row" style="margin-top:12px">' +
-      '<label class="check-pill"><input type="checkbox" id="b-foto" checked><span>Sertakan foto dokumentasi</span></label>' +
-      '<label class="check-pill"><input type="checkbox" id="b-matriks" checked><span>Sertakan rekap per pertemuan</span></label>' +
+      '<label class="field" style="min-width:240px"><span>Jenis cetakan</span><select id="b-jenis">' +
+      '<option value="lengkap">Laporan bulanan lengkap</option><option value="hadir">Daftar hadir siswa</option></select></label>' +
+      '<label class="check-pill" id="b-foto-wrap" style="align-self:flex-end;margin-bottom:6px"><input type="checkbox" id="b-foto" checked><span>Sertakan foto dokumentasi</span></label>' +
       '</div></div></div>' +
       '<div id="b-isi" style="margin-top:16px"></div></div>';
     const data = await daftarEkskul();
@@ -1150,8 +1158,12 @@ body {
     let terakhir = null;
     const render = () => {
       if (!terakhir) return;
-      const opsi = { foto: $('#b-foto').checked, matriks: $('#b-matriks').checked };
-      const docHtml = terakhir.rekap ? docRekap(terakhir.data) : docBulanan(terakhir.data, opsi);
+      const jenis = $('#b-jenis').value;
+      $('#b-jenis').disabled = terakhir.rekap;
+      $('#b-foto-wrap').hidden = terakhir.rekap || jenis === 'hadir';
+      const opsi = { foto: $('#b-foto').checked };
+      const docHtml = terakhir.rekap ? docRekap(terakhir.data)
+        : (jenis === 'hadir' ? docDaftarHadir(terakhir.data) : docBulanan(terakhir.data, opsi));
       $('#b-isi').innerHTML =
         '<div class="doc-toolbar no-print"><div class="row"><span class="small muted">Pratinjau ukuran A4. Gunakan <b>Cetak</b> lalu pilih printer atau <b>Simpan sebagai PDF</b>.</span><span class="spacer"></span>' +
         '<button class="btn btn-gold" id="b-cetak">🖨️ Cetak / Simpan PDF</button></div></div>' +
@@ -1172,7 +1184,9 @@ body {
     };
     $('#b-tampil').onclick = tampil;
     $('#b-foto').onchange = render;
-    $('#b-matriks').onchange = render;
+    const jenisAwal = store.get('jenisCetak');
+    if (jenisAwal === 'hadir' || jenisAwal === 'lengkap') $('#b-jenis').value = jenisAwal;
+    $('#b-jenis').onchange = () => { store.set('jenisCetak', $('#b-jenis').value); render(); };
     tampil();
   }
 
@@ -1215,17 +1229,8 @@ body {
         '</td><td class="c">' + (k.status === 'Terlaksana' ? k.jumlahHadir + '/' + k.jumlahSiswa : '–') + '</td><td class="c ' + statusCls(k.status) + '">' + esc(k.status) + '</td></tr>').join('')
         : '<tr><td colspan="5" class="c st-mute">Tidak ada jadwal maupun laporan pada bulan ini.</td></tr>') + '</tbody></table>';
 
-    // rekap siswa
-    const tgl = d.tanggalLaporan;
-    const matriks = opsi.matriks && tgl.length > 0 && tgl.length <= 12;
-    h += '<h3>C. Rekap Kehadiran Siswa</h3><table class="bordered' + (matriks && tgl.length > 6 ? ' compact' : '') + '"><thead><tr><th style="width:32px">No</th><th>Nama Siswa</th><th style="width:60px">Kelas</th>' +
-      (matriks ? tgl.map(t => '<th style="width:30px">' + Number(t.slice(8)) + '</th>').join('') : '') +
-      '<th style="width:60px">Hadir</th><th style="width:50px">%</th></tr></thead><tbody>' +
-      (d.siswa.length ? d.siswa.map((s, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(s.nama) + '</td><td class="c">' + esc(s.kelas || '') + '</td>' +
-        (matriks ? tgl.map(t => '<td class="c">' + (s.tanda[t] === 'H' ? '✓' : s.tanda[t] === 'T' ? '<span class="st-warn">✗</span>' : '–') + '</td>').join('') : '') +
-        '<td class="c">' + s.hadir + '/' + s.tercatat + '</td><td class="c">' + (s.tercatat ? s.persen + '%' : '–') + '</td></tr>').join('')
-        : '<tr><td colspan="' + (5 + (matriks ? tgl.length : 0)) + '" class="c st-mute">Belum ada data siswa.</td></tr>') + '</tbody></table>' +
-      (matriks ? '<div class="legend">Keterangan: ✓ = Hadir, ✗ = Tidak hadir, – = belum terdaftar saat pertemuan. Angka kolom = tanggal pertemuan.</div>' : '');
+    // daftar hadir siswa
+    h += '<h3>C. Daftar Hadir Siswa</h3>' + tabelDaftarHadir(d);
 
     // dokumentasi
     if (opsi.foto) {
@@ -1239,6 +1244,51 @@ body {
 
     h += blokTtd(sek, null, { jabatan: 'Pembina Ekstrakurikuler', nama: e.pembinaTtd, nip: e.nipPembina }, tglCetak);
     return h;
+  }
+
+  /** Tabel daftar hadir resmi: nama siswa, kotak centang per pertemuan, dan jumlah hadir. */
+  function tabelDaftarHadir(d) {
+    const tgl = d.tanggalLaporan;
+    const n = tgl.length;
+    const ukuran = n > 14 ? ' mini' : (n > 8 ? ' compact' : '');
+    const kolom = 4 + n;
+    let h = '<table class="bordered daftar-hadir' + ukuran + '"><thead>' +
+      '<tr><th rowspan="2" style="width:30px">No</th><th rowspan="2">Nama Siswa</th><th rowspan="2" style="width:48px">Kelas</th>' +
+      (n ? '<th colspan="' + n + '">Pertemuan ke- / Tanggal</th>' : '') +
+      '<th rowspan="2" style="width:56px">Jumlah Hadir</th><th rowspan="2" style="width:44px">%</th></tr>' +
+      '<tr>' + tgl.map((t, i) => '<th class="tgl-col">' + (i + 1) + '<br><span class="tgl">' + t.slice(8) + '/' + t.slice(5, 7) + '</span></th>').join('') + '</tr>' +
+      '</thead><tbody>';
+    if (!d.siswa.length) {
+      h += '<tr><td colspan="' + (kolom + 1) + '" class="c st-mute">Belum ada data siswa.</td></tr>';
+    } else {
+      h += d.siswa.map((s, i) => '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(s.nama) + '</td><td class="c">' + esc(s.kelas || '') + '</td>' +
+        tgl.map(t => '<td class="c cek">' + (s.tanda[t] === 'H' ? '✓' : s.tanda[t] === 'T' ? '' : '–') + '</td>').join('') +
+        '<td class="c"><b>' + s.hadir + '</b></td><td class="c">' + (s.tercatat ? s.persen + '%' : '–') + '</td></tr>').join('');
+      const perTgl = tgl.map(t => d.siswa.filter(s => s.tanda[t] === 'H').length);
+      const total = perTgl.reduce((a, b) => a + b, 0);
+      h += '<tr class="jumlah"><td colspan="3" class="c"><b>Jumlah hadir</b></td>' + perTgl.map(x => '<td class="c"><b>' + x + '</b></td>').join('') +
+        '<td class="c"><b>' + total + '</b></td><td></td></tr>';
+    }
+    h += '</tbody></table>';
+    if (!n) h += '<div class="legend">Belum ada pertemuan yang dilaporkan pada bulan ini.</div>';
+    else h += '<div class="legend">Keterangan: ✓ = Hadir; kotak kosong = Tidak hadir; – = belum terdaftar saat pertemuan.</div>';
+    return h;
+  }
+
+  function docDaftarHadir(d) {
+    const sek = d.sekolah, e = d.ekskul;
+    return kopSurat(sek) +
+      '<div class="doc-title"><h2>Daftar Hadir Siswa Ekstrakurikuler</h2><div>Bulan ' + esc(fmtBulan(d.bulan)) +
+      (sek.tahunAjaran ? ' · Tahun Ajaran ' + esc(sek.tahunAjaran) : '') + '</div></div>' +
+      '<table class="ident"><tbody>' +
+      '<tr><td>Nama Ekstrakurikuler</td><td>:</td><td><b>' + esc(e.nama) + '</b></td></tr>' +
+      '<tr><td>Pembina</td><td>:</td><td>' + esc(e.pembina || '-') + '</td></tr>' +
+      '<tr><td>Jadwal</td><td>:</td><td>' + esc(e.hari || '-') + (e.jam ? ', pukul ' + esc(e.jam) : '') + '</td></tr>' +
+      '<tr><td>Jumlah Anggota</td><td>:</td><td>' + d.siswa.length + ' siswa</td></tr>' +
+      '<tr><td>Jumlah Pertemuan</td><td>:</td><td>' + d.tanggalLaporan.length + ' kali</td></tr>' +
+      '</tbody></table><div style="height:10px"></div>' +
+      tabelDaftarHadir(d) +
+      blokTtd(sek, null, { jabatan: 'Pembina Ekstrakurikuler', nama: e.pembinaTtd, nip: e.nipPembina }, d.hariIni);
   }
 
   function docRekap(d) {
