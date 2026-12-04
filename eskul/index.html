@@ -1335,6 +1335,7 @@ body {
         d.jadwalHariIni.map(e => '<tr><td><b>' + esc(e.nama) + '</b></td><td>' + esc(e.pembina) + '</td><td class="small">' + esc([e.jam, e.tempat].filter(Boolean).join(' · ') || '-') + '</td><td>' +
           (e.sudahLapor ? '<span class="badge b-ok">Sudah lapor · ' + e.jumlahHadir + '/' + e.jumlahSiswa + ' hadir</span>' : '<span class="badge b-warn">Belum lapor</span>') + '</td></tr>').join('') +
         '</tbody></table></div>' : '<div class="empty"><span class="big">🌤️</span>Tidak ada jadwal ekskul hari ini.</div>') + '</div>' +
+      penyimpananHtml(d.penyimpanan) +
       '<div class="card"><h2>Rekap Bulan Ini</h2>' +
       (rk.length ? '<div class="table-wrap"><table class="tbl"><thead><tr><th>Ekskul</th><th>Pembina</th><th class="num">Siswa</th><th>Laporan masuk</th><th class="num">Belum lapor</th><th>Kehadiran</th></tr></thead><tbody>' +
         rk.map(e => {
@@ -1345,6 +1346,18 @@ body {
             '<td>' + (e.terlaksana ? e.rataHadir + '%' : '<span class="muted">–</span>') + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="empty">Belum ada data ekskul.' + (S.user.peran === 'admin' ? ' <a href="#/kelola/Ekskul">Tambah ekskul</a>' : '') + '</div>') +
       '</div>';
+  }
+  function penyimpananHtml(p) {
+    if (!p) return '';
+    const fmt = mb => mb >= 1024 ? (mb / 1024).toFixed(1).replace('.', ',') + ' GB' : mb + ' MB';
+    if (!p.batasMB) return '<div class="card"><h2>Penyimpanan Foto (Google Drive)</h2><p class="small muted" style="margin:0">Terpakai ' + fmt(p.terpakaiMB) + ' · tanpa batas.</p></div>';
+    const kls = p.persen >= 90 ? 'alert-err' : p.persen >= 75 ? 'alert-warn' : '';
+    return '<div class="card"><h2>Penyimpanan Foto (Google Drive)</h2>' +
+      '<div class="small">Terpakai <b>' + fmt(p.terpakaiMB) + '</b> dari ' + fmt(p.batasMB) + ' (' + p.persen + '%) · sisa <b>' + fmt(p.sisaMB) + '</b> ≈ ' +
+      Math.floor(p.sisaMB / 0.3).toLocaleString('id-ID') + ' foto lagi</div>' +
+      '<div class="progress" style="margin-top:8px"><i style="width:' + Math.min(100, p.persen) + '%"></i></div>' +
+      (kls ? '<div class="alert ' + kls + '" style="margin-top:12px"><span class="ico">⚠️</span><div>Penyimpanan Drive ' + (p.persen >= 90 ? 'hampir penuh' : 'mulai menipis') +
+        '. Kosongkan Drive (hapus file lama / kosongkan Sampah) agar foto laporan tetap bisa diunggah.</div></div>' : '') + '</div>';
   }
   function stat(label, val, sub) {
     return '<div class="stat"><div class="label">' + esc(label) + '</div><div class="value">' + val + (sub ? ' <small>' + esc(sub) + '</small>' : '') + '</div></div>';

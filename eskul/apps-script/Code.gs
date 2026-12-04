@@ -127,6 +127,10 @@ function setup() {
     });
   }
   folderFoto();
+  try {
+    const p = infoPenyimpanan();
+    Logger.log('Penyimpanan Drive: terpakai ' + p.terpakaiMB + ' MB' + (p.batasMB ? ' dari ' + p.batasMB + ' MB (' + p.persen + '%), sisa ' + p.sisaMB + ' MB.' : ' (tanpa batas).'));
+  } catch (e) { }
   Logger.log('Setup selesai. Login admin: ' + ADMIN_AWAL.username + ' / ' + ADMIN_AWAL.password + ' (segera ganti password).');
 }
 
@@ -581,10 +585,29 @@ function unggahFoto(foto, nama) {
   const m = String(foto.data || '').match(/^data:(image\/[a-z+]+);base64,(.+)$/);
   if (!m) gagal('Format foto tidak valid.');
   const bytes = Utilities.base64Decode(m[2]);
-  if (bytes.length > 5 * 1024 * 1024) gagal('Ukuran foto terlalu besar (maks. 5 MB).');
+  if (bytes.length > 3 * 1024 * 1024) gagal('Ukuran foto terlalu besar (maks. 3 MB).');
+  cekPenyimpanan_(bytes.length);
   const file = folderFoto().createFile(Utilities.newBlob(bytes, m[1], nama));
   try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) { }
   return file.getId();
+}
+
+/** Info penyimpanan Google Drive akun pemilik (dalam MB). limitMB 0 = tidak terbatas. */
+function infoPenyimpanan() {
+  const pakai = DriveApp.getStorageUsed();
+  const batas = DriveApp.getStorageLimit();
+  const mb = function (x) { return Math.round(x / 1048576); };
+  return { terpakaiMB: mb(pakai), batasMB: batas > 0 ? mb(batas) : 0, sisaMB: batas > 0 ? mb(batas - pakai) : 0,
+    persen: batas > 0 ? Math.round(pakai / batas * 100) : 0 };
+}
+
+/** Tolak unggahan bila sisa penyimpanan Drive kurang dari 50 MB. */
+function cekPenyimpanan_(ukuran) {
+  let batas, pakai;
+  try { batas = DriveApp.getStorageLimit(); pakai = DriveApp.getStorageUsed(); } catch (e) { return; }
+  if (batas > 0 && batas - pakai - ukuran < 50 * 1048576) {
+    gagal('Penyimpanan Google Drive sekolah hampir penuh, foto tidak dapat diunggah. Hubungi admin untuk mengosongkan Drive.');
+  }
 }
 
 function buangFoto(id) {
@@ -792,7 +815,8 @@ function aksiDasbor(req, user) {
     });
   return {
     hariIni: today, namaHari: hari, jadwalHariIni: hariIniList,
-    rekap: aksiRekapBulanan({ bulan: today.slice(0, 7) }, user)
+    rekap: aksiRekapBulanan({ bulan: today.slice(0, 7) }, user),
+    penyimpanan: user.peran === 'admin' ? (function () { try { return infoPenyimpanan(); } catch (e) { return null; } })() : null
   };
 }
 
